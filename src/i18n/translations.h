@@ -78,14 +78,14 @@ struct LocalizedStrings {
   const char* hud[5];          // codes courts de la colonne d'indicateurs : ressenti, humidité, UV, baromètre, soleil
 };
 
-#define DEFAULT_CAPTIVE_SSID "Aura"
+#define DEFAULT_CAPTIVE_SSID "Nordet"
 
 static const LocalizedStrings strings_en = {
   "--°C", "Feels Like", "SEVEN DAY FORECAST", "HOURLY FORECAST",
   "Today", "Now", "am", "pm", "Noon", "Invalid hour",
   "Brightness:", "Location:", "Use °F:", "24hr:",
   "Save", "Cancel", "Close", "Location", "Reset Wi-Fi",
-  "Reset", "Change Location", "Aura Settings",
+  "Reset", "Change Location", "Nordet Settings",
   "City:", "Search Results", "e.g. London",
   "Wi-Fi Configuration:\n\n"
   "Please connect your\n"
@@ -123,7 +123,7 @@ static const LocalizedStrings strings_es = {
   "Hoy", "Ahora", "am", "pm", "Mediodía", "Hora inválida",
   "Brillo:", "Ubicación:", "Usar °F:", "24h:",
   "Guardar", "Cancelar", "Cerrar", "Ubicación", "Wi-Fi",
-  "Restablecer", "Cambiar Ubicación", "Configuración Aura",
+  "Restablecer", "Cambiar Ubicación", "Configuración Nordet",
   "Ciudad:", "Resultados de Búsqueda", "ej. Madrid",
   "Configuración Wi-Fi:\n\n"
   "Conecte su teléfono\n"
@@ -163,7 +163,7 @@ static const LocalizedStrings strings_de = {
   "Heute", "Jetzt", "", "", "Mittag", "Ungültige Stunde",
   "Helligkeit:", "Standort:", "°F:", "24h:",
   "Speichern", "Abbrechen", "Schließen", "Standort", "Wi-Fi",
-  "Zurücksetzen", "Standort ändern", "Aura Einstellungen",
+  "Zurücksetzen", "Standort ändern", "Nordet Einstellungen",
   "Stadt:", "Suchergebnisse", "z.B. Berlin",
   "Wi-Fi Konfiguration:\n\n"
   "Verbinden Sie Ihr Telefon\n"
@@ -205,7 +205,7 @@ static const LocalizedStrings strings_fr = {
   "Aujourd'hui", "Maintenant", "h", "h", "Midi", "Heure invalide",
   "Luminosité:", "Lieu:", "Utiliser °F:", "24h:",
   "Sauvegarder", "Annuler", "Fermer", "Lieu", "Wi-Fi",
-  "Réinitialiser", "Changer de lieu", "Paramètres Aura",
+  "Réinitialiser", "Changer de lieu", "Paramètres Nordet",
   "Ville:", "Résultats de recherche", "ex. Paris",
   "Configuration Wi-Fi:\n\n"
   "Connectez votre téléphone\n"
@@ -247,7 +247,7 @@ static const LocalizedStrings strings_tr = {
   "Bugün", "Simdi", "öö", "ös", "Öğle", "Geçersiz saat",
   "Parlaklik:", "Konum:", "°F Kullan:", "24 Saat:",
   "Kaydet", "İptal", "Kapat", "Konum", "Wi-Fi Sifirla",
-  "Sifirla", "Konumu Değiştir", "Aura Ayarlari",
+  "Sifirla", "Konumu Değiştir", "Nordet Ayarlari",
   "Şehir:", "Arama Sonuçları", "örn. Londra",
   "Wi-Fi Yapilandirmasi:\n\n"
   "Lütfen telefonunuzu veya\n"
@@ -286,7 +286,7 @@ static const LocalizedStrings strings_sv = {
   "Idag", "Nu", "", "", "Middag", "Ogiltig timme",
   "Ljusstyrka:", "Plats:", "Använd °F:", "24h:",
   "Spara", "Avbryt", "Stäng", "Plats", "Aterställ Wi-Fi",
-  "Aterställ", "Andra plats", "Aura-inställningar",
+  "Aterställ", "Andra plats", "Nordet-inställningar",
   "Stad:", "Sökresultat", "t.ex. Stockholm",
   "Wi-Fi-konfiguration:\n\n"
   "Anslut din telefon\n"

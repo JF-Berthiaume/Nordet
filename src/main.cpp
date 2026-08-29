@@ -1,4 +1,5 @@
-// Aura EC — afficheur météo sur ESP32-2432S028R (CYD), données d'Environnement Canada.
+// Nordet — afficheur météo tactique sur ESP32-2432S028R (CYD), données d'Environnement Canada.
+// Fork d'Aura (Surrey-Homeware, GPL-3.0).
 // Ici : matériel, Wi-Fi, minuteries, mode nuit, services app_* pour l'interface (src/ui/).
 #include <Arduino.h>
 #include <WiFiManager.h>
