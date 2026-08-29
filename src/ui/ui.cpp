@@ -281,17 +281,45 @@ static void update_dots() {
     lv_obj_set_style_bg_opa(dots[i], i == current_page ? LV_OPA_COVER : LV_OPA_40, 0);
 }
 
+static void page_build(int idx) {
+  switch (idx) {
+    case UI_PAGE_HOURLY:  ui_hourly_create(tiles[idx]);  ui_hourly_refresh(wx);  break;
+    case UI_PAGE_DAILY:   ui_daily_create(tiles[idx]);   ui_daily_refresh(wx);   break;
+    case UI_PAGE_DETAILS: ui_details_create(tiles[idx]); ui_details_refresh(wx); break;
+    case UI_PAGE_ALERTS:  ui_alerts_create(tiles[idx]);  ui_alerts_refresh(wx);  break;
+    default: break;
+  }
+}
+
+static void page_destroy(int idx) {
+  switch (idx) {
+    case UI_PAGE_HOURLY:  ui_hourly_destroy();  break;
+    case UI_PAGE_DAILY:   ui_daily_destroy();   break;
+    case UI_PAGE_DETAILS: ui_details_destroy(); break;
+    case UI_PAGE_ALERTS:  ui_alerts_destroy();  break;
+    default: break;
+  }
+}
+
+// Une seule page lourde construite à la fois (voir ui_internal.h).
+static void switch_page(int idx) {
+  if (idx == current_page) return;
+  page_destroy(current_page);
+  current_page = idx;
+  page_build(idx);
+  update_dots();
+  Serial.printf("Page %d ; tas libre %u, plus gros bloc %u\n", idx, (unsigned)ESP.getFreeHeap(), (unsigned)ESP.getMaxAllocHeap());
+}
+
 static void tileview_changed(lv_event_t*) {
   lv_obj_t* active = lv_tileview_get_tile_active(tileview);
-  for (int i = 0; i < UI_PAGE_COUNT; i++) if (tiles[i] == active) current_page = i;
-  update_dots();
+  for (int i = 0; i < UI_PAGE_COUNT; i++) if (tiles[i] == active) { switch_page(i); break; }
 }
 
 void ui_go_to_page(int index) {
   if (index < 0 || index >= UI_PAGE_COUNT) return;
+  switch_page(index);
   lv_tileview_set_tile_by_index(tileview, index, 0, LV_ANIM_ON);
-  current_page = index;
-  update_dots();
 }
 
 // Défilement automatique des pages (réglage), sauté pour la page Alertes sans alerte.
@@ -360,10 +388,6 @@ void ui_create() {
     lv_obj_set_style_pad_all(tiles[i], 0, 0);
   }
   ui_home_create(tiles[UI_PAGE_HOME]);
-  ui_hourly_create(tiles[UI_PAGE_HOURLY]);
-  ui_daily_create(tiles[UI_PAGE_DAILY]);
-  ui_details_create(tiles[UI_PAGE_DETAILS]);
-  ui_alerts_create(tiles[UI_PAGE_ALERTS]);
 
   create_top_bar(scr);
   create_dots(scr);
@@ -373,8 +397,7 @@ void ui_create() {
   top_bar_tick(nullptr);
   if (cfg.default_page < UI_PAGE_COUNT && cfg.default_page != 0) {
     lv_tileview_set_tile_by_index(tileview, cfg.default_page, 0, LV_ANIM_OFF);
-    current_page = cfg.default_page;
-    update_dots();
+    switch_page(cfg.default_page);
   }
   ui_apply_auto_cycle();
 

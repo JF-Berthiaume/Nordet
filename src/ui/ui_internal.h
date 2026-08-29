@@ -65,10 +65,14 @@ const lv_img_dsc_t* ui_image(int ec_code, bool is_night);  // 100 × 100
 
 // ---- pages : création (une fois) et rafraîchissement ----
 void ui_home_create(lv_obj_t* tile);     void ui_home_refresh(const WeatherData& d);
-void ui_hourly_create(lv_obj_t* tile);   void ui_hourly_refresh(const WeatherData& d);
-void ui_daily_create(lv_obj_t* tile);    void ui_daily_refresh(const WeatherData& d);
-void ui_details_create(lv_obj_t* tile);  void ui_details_refresh(const WeatherData& d);
-void ui_alerts_create(lv_obj_t* tile);   void ui_alerts_refresh(const WeatherData& d);
+// Les pages autres que l'Accueil sont construites à l'entrée et détruites à la
+// sortie (une seule page lourde en mémoire à la fois : il faut ~60 Ko de tas
+// libre pour TLS + JSON à chaque lecture ECCC). refresh() est sans effet si la
+// page n'est pas construite.
+void ui_hourly_create(lv_obj_t* tile);   void ui_hourly_refresh(const WeatherData& d);   void ui_hourly_destroy();
+void ui_daily_create(lv_obj_t* tile);    void ui_daily_refresh(const WeatherData& d);    void ui_daily_destroy();
+void ui_details_create(lv_obj_t* tile);  void ui_details_refresh(const WeatherData& d);  void ui_details_destroy();
+void ui_alerts_create(lv_obj_t* tile);   void ui_alerts_refresh(const WeatherData& d);   void ui_alerts_destroy();
 
 // ---- fenêtres ----
 void ui_settings_open();

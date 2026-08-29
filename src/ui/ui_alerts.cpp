@@ -75,7 +75,18 @@ static void rebuild(const WeatherData& d) {
   for (int i = 0; i < n; i++) create_card(d.alerts[i]);
 }
 
+static bool page_built = false;
+static lv_obj_t* page_tile = nullptr;
+
+void ui_alerts_destroy() {
+  if (!page_built) return;
+  lv_obj_clean(page_tile);
+  page_built = false;
+}
+
 void ui_alerts_create(lv_obj_t* tile) {
+  page_tile = tile;
+  page_built = true;
   const LocalizedStrings* s = get_strings(cfg.language);
   lbl_title = ui_page_title(tile, s->page_alerts);
   column = ui_scroll_column(tile, 40, UI_DOTS_Y - 2 - 40);   // 40–306 : 266 px
@@ -83,6 +94,7 @@ void ui_alerts_create(lv_obj_t* tile) {
 }
 
 void ui_alerts_refresh(const WeatherData& d) {
+  if (!page_built) return;
   if (!column) return;
   rebuild(d);
 }

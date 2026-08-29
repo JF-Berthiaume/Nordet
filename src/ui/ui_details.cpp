@@ -52,7 +52,18 @@ static void create_row(int i, const char* key) {
   row_value[i] = row_label(row, UI_COL_TEXT, DETAILS_VAL_X, DETAILS_VAL_W, "--");
 }
 
+static bool page_built = false;
+static lv_obj_t* page_tile = nullptr;
+
+void ui_details_destroy() {
+  if (!page_built) return;
+  lv_obj_clean(page_tile);
+  page_built = false;
+}
+
 void ui_details_create(lv_obj_t* tile) {
+  page_tile = tile;
+  page_built = true;
   const LocalizedStrings* s = get_strings(cfg.language);
   ui_page_title(tile, s->page_details);
   column = ui_scroll_column(tile, 40, 266);
@@ -75,6 +86,7 @@ static void set_value(int i, const char* text) {
 }
 
 void ui_details_refresh(const WeatherData& d) {
+  if (!page_built) return;
   const LocalizedStrings* s = get_strings(cfg.language);
   char v[96], a[24], b[24];
 

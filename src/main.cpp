@@ -126,6 +126,7 @@ void app_refresh_weather() {
     Serial.println("Wi-Fi rétabli");
   }
   if (cfg.site_id[0] == '\0') { Serial.println("Aucun site ECCC configuré"); return; }
+  Serial.printf("Avant lecture : tas libre %u, plus gros bloc %u\n", (unsigned)ESP.getFreeHeap(), (unsigned)ESP.getMaxAllocHeap());
   if (ec_fetch(cfg.site_id, cfg.language, wx)) {
     if (cfg.aqhi_station > 0 && cfg.aqhi_station < AQHI_STATION_COUNT)
       ec_fetch_aqhi(AQHI_STATIONS[cfg.aqhi_station].id, time(nullptr), wx.aqhi);

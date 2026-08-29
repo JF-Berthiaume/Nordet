@@ -66,7 +66,18 @@ static void row_click(lv_event_t* e) {
   lv_obj_add_event_cb(mbox, mbox_deleted, LV_EVENT_DELETE, NULL);
 }
 
+static bool page_built = false;
+static lv_obj_t* page_tile = nullptr;
+
+void ui_daily_destroy() {
+  if (!page_built) return;
+  lv_obj_clean(page_tile);
+  page_built = false;
+}
+
 void ui_daily_create(lv_obj_t* tile) {
+  page_tile = tile;
+  page_built = true;
   const LocalizedStrings* s = get_strings(cfg.language);
   mbox = nullptr;
   ui_page_title(tile, s->page_daily);
@@ -109,6 +120,7 @@ void ui_daily_create(lv_obj_t* tile) {
 }
 
 void ui_daily_refresh(const WeatherData& d) {
+  if (!page_built) return;
   char a[16];
   for (int i = 0; i < WD_DAILY_MAX; i++) {
     if (i >= d.dailyCount) { lv_obj_add_flag(row_box[i], LV_OBJ_FLAG_HIDDEN); continue; }

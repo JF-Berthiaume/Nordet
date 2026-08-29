@@ -65,7 +65,18 @@ static void create_row(int i) {
   lv_obj_add_flag(r, LV_OBJ_FLAG_HIDDEN);
 }
 
+static bool page_built = false;
+static lv_obj_t* page_tile = nullptr;
+
+void ui_hourly_destroy() {
+  if (!page_built) return;
+  lv_obj_clean(page_tile);
+  page_built = false;
+}
+
 void ui_hourly_create(lv_obj_t* tile) {
+  page_tile = tile;
+  page_built = true;
   const LocalizedStrings* s = get_strings(cfg.language);
   ui_page_title(tile, s->page_hourly);
   column = ui_scroll_column(tile, HOURLY_COL_Y, HOURLY_COL_H);
@@ -73,6 +84,7 @@ void ui_hourly_create(lv_obj_t* tile) {
 }
 
 void ui_hourly_refresh(const WeatherData& d) {
+  if (!page_built) return;
   char a[32];
   int count = d.hourlyCount;
   if (count < 0) count = 0;
