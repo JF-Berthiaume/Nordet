@@ -8,16 +8,18 @@
 #include <stdio.h>
 #include <string.h>
 
-LV_FONT_DECLARE(lv_font_montserrat_latin_12);
-LV_FONT_DECLARE(lv_font_montserrat_latin_14);
-LV_FONT_DECLARE(lv_font_montserrat_latin_16);
-LV_FONT_DECLARE(lv_font_montserrat_latin_20);
-LV_FONT_DECLARE(lv_font_montserrat_latin_42);
-const lv_font_t* ui_font_12() { return &lv_font_montserrat_latin_12; }
-const lv_font_t* ui_font_14() { return &lv_font_montserrat_latin_14; }
-const lv_font_t* ui_font_16() { return &lv_font_montserrat_latin_16; }
-const lv_font_t* ui_font_20() { return &lv_font_montserrat_latin_20; }
-const lv_font_t* ui_font_42() { return &lv_font_montserrat_latin_42; }
+// Polices « console » : Share Tech Mono (12–20) et stencil Black Ops One (42),
+// générées avec lv_font_conv (--bpp 4, accents du français).
+LV_FONT_DECLARE(lv_font_stm_12);
+LV_FONT_DECLARE(lv_font_stm_14);
+LV_FONT_DECLARE(lv_font_stm_16);
+LV_FONT_DECLARE(lv_font_stm_20);
+LV_FONT_DECLARE(lv_font_bo1_42);
+const lv_font_t* ui_font_12() { return &lv_font_stm_12; }
+const lv_font_t* ui_font_14() { return &lv_font_stm_14; }
+const lv_font_t* ui_font_16() { return &lv_font_stm_16; }
+const lv_font_t* ui_font_20() { return &lv_font_stm_20; }
+const lv_font_t* ui_font_42() { return &lv_font_bo1_42; }
 
 LV_IMG_DECLARE(icon_blizzard);  LV_IMG_DECLARE(icon_blowing_snow);  LV_IMG_DECLARE(icon_clear_night);
 LV_IMG_DECLARE(icon_cloudy);    LV_IMG_DECLARE(icon_drizzle);       LV_IMG_DECLARE(icon_flurries);

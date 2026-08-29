@@ -33,7 +33,7 @@ enum UiPage { UI_PAGE_HOME = 0, UI_PAGE_HOURLY, UI_PAGE_DAILY, UI_PAGE_DETAILS, 
 #define UI_COL_ALERT_RED    0xd8323c
 #define UI_COL_ALERT_GREY   0x8a9bb0
 
-// ---- polices (hauteur de ligne : 12→13, 14→18, 16→20, 20→24, 42→46 px) ----
+// ---- polices Share Tech Mono / Black Ops One (hauteur de ligne : 12→14, 14→16, 16→18, 20→22, 42→42 px) ----
 const lv_font_t* ui_font_12();
 const lv_font_t* ui_font_14();
 const lv_font_t* ui_font_16();

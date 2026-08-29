@@ -74,6 +74,8 @@ struct LocalizedStrings {
   const char* risk_high;
   const char* risk_very_high;
   const char* off;
+  const char* compass[4];      // N, E, S, O du compas des vents
+  const char* hud[5];          // codes courts de la colonne d'indicateurs : ressenti, humidité, UV, baromètre, soleil
 };
 
 #define DEFAULT_CAPTIVE_SSID "Aura"
@@ -111,7 +113,9 @@ static const LocalizedStrings strings_en = {
   "Wind", "gusts", "Humidity", "UV", "Sun",
   "Station", "Observed", "Condition", "Pressure", "Dew point", "Normals", "Updated",
   "rising", "falling", "steady", "until", "Site",
-  "Home", "Default page:", "Auto cycle:", "Refresh:", "Wind in mph:", "Rotate 180°:", "AQHI", "low", "moderate", "high", "very high", "Off"
+  "Home", "Default page:", "Auto cycle:", "Refresh:", "Wind in mph:", "Rotate 180°:", "AQHI", "low", "moderate", "high", "very high", "Off",
+  {"N", "E", "S", "W"},
+  {"FEEL", "HUM", "UV", "BAR", "SUN"}
 };
 
 static const LocalizedStrings strings_es = {
@@ -149,7 +153,9 @@ static const LocalizedStrings strings_es = {
   "Viento", "rachas", "Humedad", "UV", "Sol",
   "Estación", "Observado", "Condición", "Presión", "Rocío", "Normales", "Actualizado",
   "subiendo", "bajando", "estable", "hasta", "Sitio",
-  "Inicio", "Página inicial:", "Ciclo auto:", "Actualizar:", "Viento en mph:", "Girar 180°:", "Calidad aire", "bajo", "moderado", "alto", "muy alto", "No"
+  "Inicio", "Página inicial:", "Ciclo auto:", "Actualizar:", "Viento en mph:", "Girar 180°:", "Calidad aire", "bajo", "moderado", "alto", "muy alto", "No",
+  {"N", "E", "S", "O"},
+  {"SENS", "HUM", "UV", "BAR", "SOL"}
 };
 
 static const LocalizedStrings strings_de = {
@@ -189,7 +195,9 @@ static const LocalizedStrings strings_de = {
   "Wind", "Böen", "Feuchte", "UV", "Sonne",
   "Station", "Beobachtet", "Zustand", "Luftdruck", "Taupunkt", "Normal", "Aktualisiert",
   "steigend", "fallend", "stabil", "bis", "Ort",
-  "Start", "Startseite:", "Auto-Wechsel:", "Aktualisieren:", "Wind in mph:", "180° drehen:", "Luftqualität", "niedrig", "mäßig", "hoch", "sehr hoch", "Aus"
+  "Start", "Startseite:", "Auto-Wechsel:", "Aktualisieren:", "Wind in mph:", "180° drehen:", "Luftqualität", "niedrig", "mäßig", "hoch", "sehr hoch", "Aus",
+  {"N", "O", "S", "W"},
+  {"GEF", "FEU", "UV", "BAR", "SON"}
 };
 
 static const LocalizedStrings strings_fr = {
@@ -229,7 +237,9 @@ static const LocalizedStrings strings_fr = {
   "Vent", "raf.", "Humidité", "UV", "Soleil",
   "Station", "Observé", "Condition", "Pression", "Point de rosée", "Normales", "Mise à jour",
   "hausse", "baisse", "stable", "jusqu'à", "Site",
-  "Accueil", "Page par défaut:", "Défilement auto:", "Rafraîchir:", "Vent en mph:", "Rotation 180°:", "Cote air santé", "faible", "modéré", "élevé", "très élevé", "Non"
+  "Accueil", "Page par défaut:", "Défilement auto:", "Rafraîchir:", "Vent en mph:", "Rotation 180°:", "Cote air santé", "faible", "modéré", "élevé", "très élevé", "Non",
+  {"N", "E", "S", "O"},
+  {"RES", "HUM", "UV", "BAR", "SOL"}
 };
 
 static const LocalizedStrings strings_tr = {
@@ -266,7 +276,9 @@ static const LocalizedStrings strings_tr = {
   "Ruzgar", "hamle", "Nem", "UV", "Gunes",
   "Istasyon", "Gozlem", "Durum", "Basinc", "Cig noktasi", "Normal", "Guncelleme",
   "yukseliyor", "dusuyor", "sabit", "kadar", "Yer",
-  "Ana", "Varsayilan sayfa:", "Otomatik gecis:", "Yenile:", "Ruzgar mph:", "180° dondur:", "Hava kalitesi", "dusuk", "orta", "yuksek", "cok yuksek", "Kapali"
+  "Ana", "Varsayilan sayfa:", "Otomatik gecis:", "Yenile:", "Ruzgar mph:", "180° dondur:", "Hava kalitesi", "dusuk", "orta", "yuksek", "cok yuksek", "Kapali",
+  {"K", "D", "G", "B"},
+  {"HIS", "NEM", "UV", "BAR", "GUN"}
 };
 
 static const LocalizedStrings strings_sv = {
@@ -307,7 +319,9 @@ static const LocalizedStrings strings_sv = {
   "Vind", "byar", "Fukt", "UV", "Sol",
   "Station", "Observerad", "Väder", "Tryck", "Daggpunkt", "Normalt", "Uppdaterad",
   "stigande", "fallande", "stabilt", "till", "Plats",
-  "Hem", "Standardsida:", "Autobyte:", "Uppdatera:", "Vind i mph:", "Rotera 180°:", "Luftkvalitet", "lag", "mattlig", "hog", "mycket hog", "Av"
+  "Hem", "Standardsida:", "Autobyte:", "Uppdatera:", "Vind i mph:", "Rotera 180°:", "Luftkvalitet", "lag", "mattlig", "hog", "mycket hog", "Av",
+  {"N", "Ö", "S", "V"},
+  {"KANN", "FUKT", "UV", "BAR", "SOL"}
 };
 
 static const LocalizedStrings strings_it = {
@@ -343,7 +357,9 @@ static const LocalizedStrings strings_it = {
   "Vento", "raffiche", "Umidità", "UV", "Sole",
   "Stazione", "Osservato", "Condizione", "Pressione", "Rugiada", "Normali", "Aggiornato",
   "in aumento", "in calo", "stabile", "fino a", "Sito",
-  "Home", "Pagina iniziale:", "Ciclo auto:", "Aggiorna:", "Vento in mph:", "Ruota 180°:", "Qualità aria", "basso", "moderato", "alto", "molto alto", "No"
+  "Home", "Pagina iniziale:", "Ciclo auto:", "Aggiorna:", "Vento in mph:", "Ruota 180°:", "Qualità aria", "basso", "moderato", "alto", "molto alto", "No",
+  {"N", "E", "S", "O"},
+  {"PERC", "UMI", "UV", "BAR", "SOLE"}
 };
 
 static const LocalizedStrings* get_strings(Language current_language) {
