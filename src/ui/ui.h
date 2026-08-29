@@ -11,3 +11,6 @@ void ui_show_wifi_splash();
 void ui_location_open();
 // À appeler à chaque toucher (relance le délai du défilement automatique).
 void ui_activity();
+// Libère temporairement la page lourde affichée (avant une lecture réseau à court de mémoire) et la reconstruit.
+void ui_page_release();
+void ui_page_restore();

@@ -311,6 +311,18 @@ static void switch_page(int idx) {
   Serial.printf("Page %d ; tas libre %u, plus gros bloc %u\n", idx, (unsigned)ESP.getFreeHeap(), (unsigned)ESP.getMaxAllocHeap());
 }
 
+static int released_page = -1;
+void ui_page_release() {
+  if (current_page == UI_PAGE_HOME || released_page >= 0) return;
+  page_destroy(current_page);
+  released_page = current_page;
+}
+void ui_page_restore() {
+  if (released_page < 0) return;
+  page_build(released_page);
+  released_page = -1;
+}
+
 static void tileview_changed(lv_event_t*) {
   lv_obj_t* active = lv_tileview_get_tile_active(tileview);
   for (int i = 0; i < UI_PAGE_COUNT; i++) if (tiles[i] == active) { switch_page(i); break; }

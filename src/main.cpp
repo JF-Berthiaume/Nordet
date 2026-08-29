@@ -4,6 +4,7 @@
 #include <WiFiManager.h>
 #include <WiFi.h>
 #include <time.h>
+#include <string.h>
 #include <lvgl.h>
 #include <TFT_eSPI.h>
 #include <XPT2046_Touchscreen.h>
@@ -127,7 +128,14 @@ void app_refresh_weather() {
   }
   if (cfg.site_id[0] == '\0') { Serial.println("Aucun site ECCC configuré"); return; }
   Serial.printf("Avant lecture : tas libre %u, plus gros bloc %u\n", (unsigned)ESP.getFreeHeap(), (unsigned)ESP.getMaxAllocHeap());
-  if (ec_fetch(cfg.site_id, cfg.language, wx)) {
+  bool ok = ec_fetch(cfg.site_id, cfg.language, wx);
+  if (!ok && strstr(wx.meta.error, "NoMemory")) {
+    Serial.println("Mémoire insuffisante : libération de la page affichée, nouvel essai");
+    ui_page_release();
+    ok = ec_fetch(cfg.site_id, cfg.language, wx);
+    ui_page_restore();
+  }
+  if (ok) {
     if (cfg.aqhi_station > 0 && cfg.aqhi_station < AQHI_STATION_COUNT)
       ec_fetch_aqhi(AQHI_STATIONS[cfg.aqhi_station].id, time(nullptr), wx.aqhi);
     Serial.printf("ECCC OK : %s, %.1f °C, %s, %d jours, %d heures, %d alerte(s)\n",
