@@ -1,0 +1,70 @@
+#pragma once
+// Contrat partagé par les fichiers de src/ui/. Toute page reçoit une tuile
+// 240 × 320 transparente ; elle dessine entre UI_CONTENT_Y et UI_DOTS_Y.
+#include <lvgl.h>
+#include <time.h>
+#include "weather_data.h"
+#include "app.h"
+#include "i18n/translations.h"
+
+// ---- géométrie (portrait, ne jamais dépasser) ----
+#define UI_W          240
+#define UI_H          320
+#define UI_TOP_H      22                 // barre du haut : heure, date, témoin
+#define UI_CONTENT_Y  24                 // première ligne utile d'une tuile
+#define UI_DOTS_Y     308                // indicateur de page (308–318)
+#define UI_CONTENT_H  (UI_DOTS_Y - UI_CONTENT_Y - 2)   // 282 px utiles
+#define UI_PAGE_COUNT 5
+enum UiPage { UI_PAGE_HOME = 0, UI_PAGE_HOURLY, UI_PAGE_DAILY, UI_PAGE_DETAILS, UI_PAGE_ALERTS };
+
+// ---- couleurs ----
+#define UI_COL_BG_TOP     0x4c8cb9
+#define UI_COL_BG_BOTTOM  0xa6cdec
+#define UI_COL_BOX        0x5e9bc8
+#define UI_COL_BOX_DARK   0x4b83b0
+#define UI_COL_TEXT       0xFFFFFF
+#define UI_COL_TEXT_SOFT  0xe4ffff
+#define UI_COL_TEXT_DIM   0xb9ecff
+#define UI_COL_ALERT_YELLOW 0xf2c744
+#define UI_COL_ALERT_ORANGE 0xf08a24
+#define UI_COL_ALERT_RED    0xd8323c
+#define UI_COL_ALERT_GREY   0x8a9bb0
+
+// ---- polices (hauteur de ligne : 12→13, 14→18, 16→20, 20→24, 42→46 px) ----
+const lv_font_t* ui_font_12();
+const lv_font_t* ui_font_14();
+const lv_font_t* ui_font_16();
+const lv_font_t* ui_font_20();
+const lv_font_t* ui_font_42();
+
+// ---- fabrique de widgets ----
+lv_obj_t* ui_label(lv_obj_t* parent, const lv_font_t* font, uint32_t colour, const char* text);
+lv_obj_t* ui_box(lv_obj_t* parent, int w, int h);              // rectangle bleu arrondi, sans bordure ni défilement
+lv_obj_t* ui_page_title(lv_obj_t* tile, const char* text);     // titre en (10, UI_CONTENT_Y), police 12
+lv_obj_t* ui_scroll_column(lv_obj_t* tile, int y, int h);      // colonne flex défilante verticalement, pleine largeur
+
+// ---- formatage ----
+void ui_temp_text(char* out, size_t n, float celsius, bool with_unit);   // "16°C", "16°", "--"
+void ui_hour_text(char* out, size_t n, time_t utc);                       // heure locale selon 12/24 h ("7am", "07")
+void ui_clock_text(char* out, size_t n, time_t utc);                      // "6:12" ou "06:12" (heure:minute locale)
+const char* ui_weekday(int day_offset);                                   // "Aujourd'hui"/"Today" (offset 0, sauf FR) ou "Lun"
+const char* ui_tendency_text(PressureTendency t);
+uint32_t ui_alert_colour(AlertColour c);
+
+// ---- données dérivées ----
+bool ui_is_night_at(time_t utc);                        // hors [lever, coucher] locaux ; repli 20 h–6 h
+const lv_img_dsc_t* ui_icon(int ec_code, bool is_night);   // 20 × 20
+const lv_img_dsc_t* ui_image(int ec_code, bool is_night);  // 100 × 100
+
+// ---- pages : création (une fois) et rafraîchissement ----
+void ui_home_create(lv_obj_t* tile);     void ui_home_refresh(const WeatherData& d);
+void ui_hourly_create(lv_obj_t* tile);   void ui_hourly_refresh(const WeatherData& d);
+void ui_daily_create(lv_obj_t* tile);    void ui_daily_refresh(const WeatherData& d);
+void ui_details_create(lv_obj_t* tile);  void ui_details_refresh(const WeatherData& d);
+void ui_alerts_create(lv_obj_t* tile);   void ui_alerts_refresh(const WeatherData& d);
+
+// ---- fenêtres ----
+void ui_settings_open();
+void ui_location_open();
+lv_obj_t* ui_keyboard();                 // clavier partagé (créé au besoin, caché)
+void ui_go_to_page(int index);

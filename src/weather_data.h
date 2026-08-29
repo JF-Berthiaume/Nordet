@@ -43,6 +43,7 @@ struct WeatherDay {
   char  precipAmount[16];     // "5 mm", "10 cm", ""
   int   windMaxKmh;           // -1
   char  text[96];             // texte abrégé ECCC
+  char  summary[160];         // texte complet de la période (jour, ou nuit si seule)
 };
 
 struct WeatherHour {

@@ -158,6 +158,7 @@ static void parse_daily(JsonObjectConst fg, const char* L, WeatherData& d) {
       day.iconCode = ival(f["abbreviatedForecast"]["icon"]["value"]);
       day.iconIsNight = false;
       cpy(day.text, sizeof day.text, sval(f["abbreviatedForecast"]["textSummary"][L]));
+      cpy(day.summary, sizeof day.summary, sval(f["textSummary"][L]));
       day.pop = pop_of(f, L);
       if (di == 0) {
         d.today.uvIndex = ival(f["uv"]["index"][L]);
@@ -171,6 +172,7 @@ static void parse_daily(JsonObjectConst fg, const char* L, WeatherData& d) {
         first.iconCode = ival(f["abbreviatedForecast"]["icon"]["value"]);
         first.iconIsNight = true;
         cpy(first.text, sizeof first.text, sval(f["abbreviatedForecast"]["textSummary"][L]));
+        cpy(first.summary, sizeof first.summary, sval(f["textSummary"][L]));
       }
       WeatherDay& day = d.daily[di];
       day.low = temp_of_class(f, "low", L);

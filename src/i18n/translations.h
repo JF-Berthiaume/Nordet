@@ -39,6 +39,29 @@ struct LocalizedStrings {
   const char* night_end;
   const char* night_brightness;
   const char* timezone;
+  const char* months[12];      // abrégés, pour la date de la barre du haut
+  const char* page_hourly;     // titre page 24 h
+  const char* page_daily;      // titre page 7 jours
+  const char* page_details;    // titre page conditions
+  const char* page_alerts;     // titre page alertes
+  const char* no_alerts;
+  const char* wind;
+  const char* gusts;           // "raf." (rafales), court
+  const char* humidity;
+  const char* uv;
+  const char* sun;
+  const char* station;
+  const char* observed;
+  const char* condition;
+  const char* pressure;
+  const char* dewpoint;
+  const char* normals;
+  const char* updated;
+  const char* rising;
+  const char* falling;
+  const char* steady;
+  const char* until;
+  const char* site;
 };
 
 #define DEFAULT_CAPTIVE_SSID "Aura"
@@ -70,7 +93,12 @@ static const LocalizedStrings strings_en = {
   "Language:",
   {"Sun", "Mon", "Tues", "Wed", "Thurs", "Fri", "Sat"},
   "Dim screen at night",
-  "Night start:", "Night end:", "Night brightness:", "Time zone:"
+  "Night start:", "Night end:", "Night brightness:", "Time zone:",
+  {"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"},
+  "24 HOURS", "7 DAYS", "CONDITIONS", "ALERTS", "No alerts",
+  "Wind", "gusts", "Humidity", "UV", "Sun",
+  "Station", "Observed", "Condition", "Pressure", "Dew point", "Normals", "Updated",
+  "rising", "falling", "steady", "until", "Site"
 };
 
 static const LocalizedStrings strings_es = {
@@ -102,7 +130,12 @@ static const LocalizedStrings strings_es = {
   "Idioma:",
   {"Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"},
   "Pantalla noche",
-  "Inicio noche:", "Fin noche:", "Brillo noche:", "Zona horaria:"
+  "Inicio noche:", "Fin noche:", "Brillo noche:", "Zona horaria:",
+  {"ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"},
+  "24 HORAS", "7 DÍAS", "CONDICIONES", "ALERTAS", "Sin alertas",
+  "Viento", "rachas", "Humedad", "UV", "Sol",
+  "Estación", "Observado", "Condición", "Presión", "Rocío", "Normales", "Actualizado",
+  "subiendo", "bajando", "estable", "hasta", "Sitio"
 };
 
 static const LocalizedStrings strings_de = {
@@ -136,7 +169,12 @@ static const LocalizedStrings strings_de = {
   "Sprache:",
   {"So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"},
   "Nacht-Dimmen",
-  "Nacht ab:", "Nacht bis:", "Nacht Helligkeit:", "Zeitzone:"
+  "Nacht ab:", "Nacht bis:", "Nacht Helligkeit:", "Zeitzone:",
+  {"Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"},
+  "24 STUNDEN", "7 TAGE", "AKTUELL", "WARNUNGEN", "Keine Warnungen",
+  "Wind", "Böen", "Feuchte", "UV", "Sonne",
+  "Station", "Beobachtet", "Zustand", "Luftdruck", "Taupunkt", "Normal", "Aktualisiert",
+  "steigend", "fallend", "stabil", "bis", "Ort"
 };
 
 static const LocalizedStrings strings_fr = {
@@ -170,7 +208,12 @@ static const LocalizedStrings strings_fr = {
   "Langue:",
   {"Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"},
   "Nuit écran",
-  "Nuit dès:", "Nuit jusqu'à:", "Luminosité nuit:", "Fuseau horaire:"
+  "Nuit dès:", "Nuit jusqu'à:", "Luminosité nuit:", "Fuseau horaire:",
+  {"janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."},
+  "24 HEURES", "7 JOURS", "CONDITIONS", "ALERTES", "Aucune alerte",
+  "Vent", "raf.", "Humidité", "UV", "Soleil",
+  "Station", "Observé", "Condition", "Pression", "Point de rosée", "Normales", "Mise à jour",
+  "hausse", "baisse", "stable", "jusqu'à", "Site"
 };
 
 static const LocalizedStrings strings_tr = {
@@ -201,7 +244,12 @@ static const LocalizedStrings strings_tr = {
   "Dil:",
   {"Paz", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt"},
   "Gece kısık",
-  "Gece basi:", "Gece sonu:", "Gece parlaklik:", "Saat dilimi:"
+  "Gece basi:", "Gece sonu:", "Gece parlaklik:", "Saat dilimi:",
+  {"Oca", "Sub", "Mar", "Nis", "May", "Haz", "Tem", "Agu", "Eyl", "Eki", "Kas", "Ara"},
+  "24 SAAT", "7 GUN", "DURUM", "UYARILAR", "Uyari yok",
+  "Ruzgar", "hamle", "Nem", "UV", "Gunes",
+  "Istasyon", "Gozlem", "Durum", "Basinc", "Cig noktasi", "Normal", "Guncelleme",
+  "yukseliyor", "dusuyor", "sabit", "kadar", "Yer"
 };
 
 static const LocalizedStrings strings_sv = {
@@ -236,7 +284,12 @@ static const LocalizedStrings strings_sv = {
   "Sprak:",
   {"Sön", "Man", "Tis", "Ons", "Tor", "Fre", "Lör"},
   "Nattdämpning",
-  "Natt start:", "Natt slut:", "Natt ljus:", "Tidszon:"
+  "Natt start:", "Natt slut:", "Natt ljus:", "Tidszon:",
+  {"jan", "feb", "mar", "apr", "maj", "jun", "jul", "aug", "sep", "okt", "nov", "dec"},
+  "24 TIMMAR", "7 DAGAR", "AKTUELLT", "VARNINGAR", "Inga varningar",
+  "Vind", "byar", "Fukt", "UV", "Sol",
+  "Station", "Observerad", "Väder", "Tryck", "Daggpunkt", "Normalt", "Uppdaterad",
+  "stigande", "fallande", "stabilt", "till", "Plats"
 };
 
 static const LocalizedStrings strings_it = {
@@ -266,7 +319,12 @@ static const LocalizedStrings strings_it = {
   "Lingua:",
   {"Dom", "Lun", "Mar", "Mer", "Gio", "Ven", "Sab"},
   "Schermo notte",
-  "Inizio notte:", "Fine notte:", "Luminosità notte:", "Fuso orario:"
+  "Inizio notte:", "Fine notte:", "Luminosità notte:", "Fuso orario:",
+  {"gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"},
+  "24 ORE", "7 GIORNI", "CONDIZIONI", "ALLERTE", "Nessuna allerta",
+  "Vento", "raffiche", "Umidità", "UV", "Sole",
+  "Stazione", "Osservato", "Condizione", "Pressione", "Rugiada", "Normali", "Aggiornato",
+  "in aumento", "in calo", "stabile", "fino a", "Sito"
 };
 
 static const LocalizedStrings* get_strings(Language current_language) {

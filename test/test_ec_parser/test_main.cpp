@@ -96,6 +96,8 @@ void test_montreal_daily_pairing_evening_issue() {
   TEST_ASSERT_EQUAL_INT(1, d.daily[1].iconCode);
   TEST_ASSERT_FALSE(d.daily[1].iconIsNight);
   TEST_ASSERT_EQUAL_STRING("Généralement ensoleillé", d.daily[1].text);
+  TEST_ASSERT_EQUAL_STRING_LEN("Généralement ensoleillé. Vents devenant du sud-ouest", d.daily[1].summary, 52);
+  TEST_ASSERT_EQUAL_STRING_LEN("Partiellement nuageux. Devenant dégagé ce soir.", d.daily[0].summary, 47);
   TEST_ASSERT_EQUAL_INT(30, d.daily[1].pop);        // « 30 pour cent » vient de la nuit
   TEST_ASSERT_EQUAL_INT(20, d.daily[1].windMaxKmh);
   // [2] Dimanche
