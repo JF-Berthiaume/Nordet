@@ -1,6 +1,6 @@
 # Aura EC — refonte de l'afficheur météo (devis de conception)
 
-Date : 2026-08-28 · Auteur : J-F Berthiaume, avec Claude · Statut : **à relire par J-F**
+Date : 2026-08-28 · Auteur : J-F Berthiaume, avec Claude · Statut : **approuvé par J-F le 2026-08-28** (réponses consignées en §2 et §5)
 
 ## 1. Objectif
 
@@ -37,7 +37,7 @@ plus riche.
 | D5 | Approche « B » : écran d'accueil enrichi + **pages à balayer** (LVGL `tileview`), pas un écran unique surchargé ni une réécriture. | 240 × 320 sature vite ; plusieurs pages restent lisibles à 1 m. |
 | D6 | PlatformIO remplace l'IDE Arduino (fait au jalon 0). Le `.ino` devient des `.cpp` modulaires. | Compilation et flashage en ligne de commande, reproductibles ; tests natifs possibles. |
 | D7 | HTTPS vers ECCC **sans validation du certificat** (`setInsecure`). | Données publiques en lecture seule ; épingler une AC casserait à sa rotation. Documenté dans le code. |
-| D8 | Fuseau horaire : **réglage explicite** (liste des fuseaux canadiens, défaut Est), via chaîne POSIX et `configTzTime`. | ECCC ne fournit que des horodatages UTC ; l'heure d'été est gérée correctement par le système, pas par un décalage fixe. |
+| D8 | Fuseau horaire : **réglage explicite** (liste des fuseaux canadiens, **défaut Est / Montréal**, choix de J-F), via chaîne POSIX et `configTzTime`. | ECCC ne fournit que des horodatages UTC ; l'heure d'été est gérée correctement par le système, pas par un décalage fixe. |
 | D9 | Textes de conditions/prévisions : **français** si la langue est FR, **anglais** sinon. Les étiquettes de l'interface restent traduites dans les 7 langues. | ECCC est bilingue, pas heptalingue. |
 | D10 | Licence GPL 3.0 conservée ; le fork reste public sur le GitHub de J-F. | Obligation de la licence d'origine. |
 
@@ -62,7 +62,7 @@ Recherche de ville : `GET /collections/citypageweather-realtime/items?q=<texte>&
 
 Cote air santé (option) : `aqhi-stations` (3 stations au Québec : Gatineau `EGLTT`,
 Montréal `EHHUN`, Québec `EHTWR`) et `aqhi-forecasts-realtime` filtrée par
-`location_id`. Affichée seulement si une station est à moins de ~60 km du site.
+`location_id`. Affichée seulement si une station est à moins de ~60 km du site. **J-F : oui, station Montréal** (son site est à ~35 km).
 
 Cadence : observations horaires, prévisions 3–4 fois par jour. Rafraîchissement
 toutes les 10 min par défaut (réglable 5/10/15/30), un seul appel HTTPS par cycle.
@@ -131,6 +131,11 @@ commence par une nuit (émission du soir), la ligne « aujourd'hui » n'a qu'un 
 et prend l'icône de la nuit ; son max affiche « — ».
 
 ## 5. Interface
+
+> Arbitrage de J-F : les indicateurs et pages ci-dessous sont retenus **sous réserve
+> des budgets du §8** (flash, RAM, lisibilité). Si un élément ne tient pas, on le
+> retire plutôt que de dégrader le reste ; l'ordre de sacrifice est : unité de vent,
+> défilement automatique, page Conditions (fusionnée dans l'Accueil), cote air santé.
 
 Navigation : **balayage horizontal** entre les pages (tileview), indicateur de
 page (points) en bas. **Toucher la barre du haut** ouvre les Réglages (le geste
