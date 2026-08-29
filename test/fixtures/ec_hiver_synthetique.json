@@ -1,0 +1,31 @@
+{"type":"Feature","id":"qc-999","properties":{
+ "identifier":"qc-999","lastUpdated":"2026-01-15T11:00:00Z",
+ "name":{"en":"Ville-Test","fr":"Ville-Test"},"region":{"en":"test area","fr":"secteur test"},
+ "currentConditions":{"condition":{"en":"Light Snow","fr":"Neige faible"},"iconCode":{"value":16},
+   "temperature":{"value":{"en":-18.4,"fr":-18.4}},"windChill":{"value":{"en":-27,"fr":-27}},
+   "relativeHumidity":{"value":{"en":80,"fr":80}},
+   "wind":{"speed":{"value":{"en":25,"fr":25}},"gust":{"value":{"en":45,"fr":45}},"direction":{"value":{"en":"NW","fr":"NO"}},"bearing":{"value":{"en":315,"fr":315}}},
+   "pressure":{"value":{"en":99.8,"fr":99.8},"tendency":{"en":"falling","fr":"à la baisse"}},
+   "station":{"value":{"en":"Test Station","fr":"Station test"}},"timestamp":{"en":"2026-01-15T11:00:00Z","fr":"2026-01-15T11:00:00Z"}},
+ "forecastGroup":{"regionalNormals":{"temperature":[{"class":{"en":"high","fr":"high"},"value":{"en":-6,"fr":-6}},{"class":{"en":"low","fr":"low"},"value":{"en":-15,"fr":-15}}]},
+   "forecasts":[
+    {"period":{"textForecastName":{"en":"Today","fr":"Aujourd'hui"}},"temperatures":{"temperature":[{"class":{"en":"high","fr":"high"},"value":{"en":-15,"fr":-15}}]},
+     "abbreviatedForecast":{"icon":{"value":17},"textSummary":{"en":"Snow","fr":"Neige"}},"textSummary":{"en":"Snow. Amount 10 cm. High minus 15.","fr":"Neige. Accumulation de 10 cm. Maximum moins 15."},
+     "precipitation":{"accumulation":{"name":{"en":"snow","fr":"neige"},"amount":{"value":{"en":10,"fr":10},"units":{"en":"cm","fr":"cm"}}}},
+     "uv":{"index":{"en":"1","fr":"1"},"category":{"en":"low","fr":"bas"}},
+     "winds":{"periods":[{"speed":{"value":{"en":30,"fr":30}},"gust":{"value":{"en":50,"fr":50}}}]}},
+    {"period":{"textForecastName":{"en":"Tonight","fr":"Ce soir et cette nuit"}},"temperatures":{"temperature":[{"class":{"en":"low","fr":"low"},"value":{"en":-22,"fr":-22}}]},
+     "abbreviatedForecast":{"icon":{"value":38},"textSummary":{"en":"A few flurries","fr":"Quelques flocons"}},"textSummary":{"en":"60 percent chance of flurries. Low minus 22.","fr":"60 pour cent de probabilité de neige. Minimum moins 22."}},
+    {"period":{"textForecastName":{"en":"Saturday","fr":"Samedi"}},"temperatures":{"temperature":[{"class":{"en":"high","fr":"high"},"value":{"en":-10,"fr":-10}}]},
+     "abbreviatedForecast":{"icon":{"value":0},"textSummary":{"en":"Sunny","fr":"Ensoleillé"}},"textSummary":{"en":"Sunny. High minus 10.","fr":"Ensoleillé. Maximum moins 10."}}
+   ]},
+ "hourlyForecastGroup":{"hourlyForecasts":[
+   {"timestamp":"2026-01-15T12:00:00Z","condition":{"en":"Light Snow","fr":"Neige faible"},"iconCode":{"value":16},"temperature":{"value":{"en":-18,"fr":-18}},"lop":{"value":{"en":70,"fr":70}},"wind":{"speed":{"value":{"en":25,"fr":25}},"gust":{"value":{"en":45,"fr":45}},"direction":{"value":{"en":"NW","fr":"NO"}}},"windChill":{"value":{"en":-27,"fr":-27}}},
+   {"timestamp":"2026-01-15T13:00:00Z","condition":{"en":"Cloudy","fr":"Nuageux"},"iconCode":{"value":10},"temperature":{"value":{"en":-17,"fr":-17}},"lop":{"value":{"en":40,"fr":40}},"wind":{"speed":{"value":{"en":20,"fr":20}},"direction":{"value":{"en":"W","fr":"O"}}},"windChill":{"value":{"en":-25,"fr":-25}}}
+ ]},
+ "warnings":[
+   {"type":{"en":"ended","fr":"ended"},"description":{"en":"WINTER STORM WATCH ENDED","fr":"VEILLE DE TEMPÊTE HIVERNALE TERMINÉE"},"alertColourLevel":{"en":"grey","fr":"grey"},"expiryTime":{"en":"2026-01-15T20:00:00Z","fr":"2026-01-15T20:00:00Z"}},
+   {"type":{"en":"warning","fr":"warning"},"description":{"en":"RED WARNING - WINTER STORM","fr":"AVERTISSEMENT ROUGE - TEMPÊTE HIVERNALE"},"alertColourLevel":{"en":"red","fr":"red"},"expiryTime":{"en":"2026-01-16T00:00:00Z","fr":"2026-01-16T00:00:00Z"}}
+ ],
+ "riseSet":{"sunrise":{"en":"2026-01-15T12:20:00Z","fr":"2026-01-15T12:20:00Z"},"sunset":{"en":"2026-01-15T21:35:00Z","fr":"2026-01-15T21:35:00Z"}}
+}}

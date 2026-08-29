@@ -1,3 +1,8 @@
 .venv
 .idea
-.DS_Store
+.DS_Store.pio/
+.vscode/
+
+.pio/
+.vscode/
+.claude/

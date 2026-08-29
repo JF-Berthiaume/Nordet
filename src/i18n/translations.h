@@ -35,16 +35,57 @@ struct LocalizedStrings {
   const char* language_label;
   const char* weekdays[7];
   const char* use_night_mode;
+  const char* night_start;
+  const char* night_end;
+  const char* night_brightness;
+  const char* timezone;
+  const char* months[12];      // abrégés, pour la date de la barre du haut
+  const char* page_hourly;     // titre page 24 h
+  const char* page_daily;      // titre page 7 jours
+  const char* page_details;    // titre page conditions
+  const char* page_alerts;     // titre page alertes
+  const char* no_alerts;
+  const char* wind;
+  const char* gusts;           // "raf." (rafales), court
+  const char* humidity;
+  const char* uv;
+  const char* sun;
+  const char* station;
+  const char* observed;
+  const char* condition;
+  const char* pressure;
+  const char* dewpoint;
+  const char* normals;
+  const char* updated;
+  const char* rising;
+  const char* falling;
+  const char* steady;
+  const char* until;
+  const char* site;
+  const char* page_home;       // nom de la page d'accueil (réglage page par défaut)
+  const char* set_default_page;
+  const char* set_auto_cycle;
+  const char* set_refresh;
+  const char* set_wind_mph;
+  const char* set_rotate;
+  const char* aqhi;            // cote air santé
+  const char* risk_low;
+  const char* risk_moderate;
+  const char* risk_high;
+  const char* risk_very_high;
+  const char* off;
+  const char* compass[4];      // N, E, S, O du compas des vents
+  const char* hud[5];          // codes courts de la colonne d'indicateurs : ressenti, humidité, UV, baromètre, soleil
 };
 
-#define DEFAULT_CAPTIVE_SSID "Aura"
+#define DEFAULT_CAPTIVE_SSID "Nordet"
 
 static const LocalizedStrings strings_en = {
   "--°C", "Feels Like", "SEVEN DAY FORECAST", "HOURLY FORECAST",
   "Today", "Now", "am", "pm", "Noon", "Invalid hour",
   "Brightness:", "Location:", "Use °F:", "24hr:",
   "Save", "Cancel", "Close", "Location", "Reset Wi-Fi",
-  "Reset", "Change Location", "Aura Settings",
+  "Reset", "Change Location", "Nordet Settings",
   "City:", "Search Results", "e.g. London",
   "Wi-Fi Configuration:\n\n"
   "Please connect your\n"
@@ -65,7 +106,16 @@ static const LocalizedStrings strings_en = {
   "reconfigure Wi-Fi credentials.",
   "Language:",
   {"Sun", "Mon", "Tues", "Wed", "Thurs", "Fri", "Sat"},
-  "Dim screen at night"
+  "Dim screen at night",
+  "Night start:", "Night end:", "Night brightness:", "Time zone:",
+  {"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"},
+  "24 HOURS", "7 DAYS", "CONDITIONS", "ALERTS", "No alerts",
+  "Wind", "gusts", "Humidity", "UV", "Sun",
+  "Station", "Observed", "Condition", "Pressure", "Dew point", "Normals", "Updated",
+  "rising", "falling", "steady", "until", "Site",
+  "Home", "Default page:", "Auto cycle:", "Refresh:", "Wind in mph:", "Rotate 180°:", "AQHI", "low", "moderate", "high", "very high", "Off",
+  {"N", "E", "S", "W"},
+  {"FEEL", "HUM", "UV", "BAR", "SUN"}
 };
 
 static const LocalizedStrings strings_es = {
@@ -73,7 +123,7 @@ static const LocalizedStrings strings_es = {
   "Hoy", "Ahora", "am", "pm", "Mediodía", "Hora inválida",
   "Brillo:", "Ubicación:", "Usar °F:", "24h:",
   "Guardar", "Cancelar", "Cerrar", "Ubicación", "Wi-Fi",
-  "Restablecer", "Cambiar Ubicación", "Configuración Aura",
+  "Restablecer", "Cambiar Ubicación", "Configuración Nordet",
   "Ciudad:", "Resultados de Búsqueda", "ej. Madrid",
   "Configuración Wi-Fi:\n\n"
   "Conecte su teléfono\n"
@@ -96,7 +146,16 @@ static const LocalizedStrings strings_es = {
   "credenciales Wi-Fi.",
   "Idioma:",
   {"Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"},
-  "Pantalla noche"
+  "Pantalla noche",
+  "Inicio noche:", "Fin noche:", "Brillo noche:", "Zona horaria:",
+  {"ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"},
+  "24 HORAS", "7 DÍAS", "CONDICIONES", "ALERTAS", "Sin alertas",
+  "Viento", "rachas", "Humedad", "UV", "Sol",
+  "Estación", "Observado", "Condición", "Presión", "Rocío", "Normales", "Actualizado",
+  "subiendo", "bajando", "estable", "hasta", "Sitio",
+  "Inicio", "Página inicial:", "Ciclo auto:", "Actualizar:", "Viento en mph:", "Girar 180°:", "Calidad aire", "bajo", "moderado", "alto", "muy alto", "No",
+  {"N", "E", "S", "O"},
+  {"SENS", "HUM", "UV", "BAR", "SOL"}
 };
 
 static const LocalizedStrings strings_de = {
@@ -104,7 +163,7 @@ static const LocalizedStrings strings_de = {
   "Heute", "Jetzt", "", "", "Mittag", "Ungültige Stunde",
   "Helligkeit:", "Standort:", "°F:", "24h:",
   "Speichern", "Abbrechen", "Schließen", "Standort", "Wi-Fi",
-  "Zurücksetzen", "Standort ändern", "Aura Einstellungen",
+  "Zurücksetzen", "Standort ändern", "Nordet Einstellungen",
   "Stadt:", "Suchergebnisse", "z.B. Berlin",
   "Wi-Fi Konfiguration:\n\n"
   "Verbinden Sie Ihr Telefon\n"
@@ -129,7 +188,16 @@ static const LocalizedStrings strings_de = {
   "neu zu konfigurieren.",
   "Sprache:",
   {"So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"},
-  "Nacht-Dimmen"
+  "Nacht-Dimmen",
+  "Nacht ab:", "Nacht bis:", "Nacht Helligkeit:", "Zeitzone:",
+  {"Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"},
+  "24 STUNDEN", "7 TAGE", "AKTUELL", "WARNUNGEN", "Keine Warnungen",
+  "Wind", "Böen", "Feuchte", "UV", "Sonne",
+  "Station", "Beobachtet", "Zustand", "Luftdruck", "Taupunkt", "Normal", "Aktualisiert",
+  "steigend", "fallend", "stabil", "bis", "Ort",
+  "Start", "Startseite:", "Auto-Wechsel:", "Aktualisieren:", "Wind in mph:", "180° drehen:", "Luftqualität", "niedrig", "mäßig", "hoch", "sehr hoch", "Aus",
+  {"N", "O", "S", "W"},
+  {"GEF", "FEU", "UV", "BAR", "SON"}
 };
 
 static const LocalizedStrings strings_fr = {
@@ -137,7 +205,7 @@ static const LocalizedStrings strings_fr = {
   "Aujourd'hui", "Maintenant", "h", "h", "Midi", "Heure invalide",
   "Luminosité:", "Lieu:", "Utiliser °F:", "24h:",
   "Sauvegarder", "Annuler", "Fermer", "Lieu", "Wi-Fi",
-  "Réinitialiser", "Changer de lieu", "Paramètres Aura",
+  "Réinitialiser", "Changer de lieu", "Paramètres Nordet",
   "Ville:", "Résultats de recherche", "ex. Paris",
   "Configuration Wi-Fi:\n\n"
   "Connectez votre téléphone\n"
@@ -162,7 +230,16 @@ static const LocalizedStrings strings_fr = {
   "les identifiants Wi-Fi.",
   "Langue:",
   {"Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"},
-  "Nuit écran"
+  "Nuit écran",
+  "Nuit dès:", "Nuit jusqu'à:", "Luminosité nuit:", "Fuseau horaire:",
+  {"janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."},
+  "24 HEURES", "7 JOURS", "CONDITIONS", "ALERTES", "Aucune alerte",
+  "Vent", "raf.", "Humidité", "UV", "Soleil",
+  "Station", "Observé", "Condition", "Pression", "Point de rosée", "Normales", "Mise à jour",
+  "hausse", "baisse", "stable", "jusqu'à", "Site",
+  "Accueil", "Page par défaut:", "Défilement auto:", "Rafraîchir:", "Vent en mph:", "Rotation 180°:", "Cote air santé", "faible", "modéré", "élevé", "très élevé", "Non",
+  {"N", "E", "S", "O"},
+  {"RES", "HUM", "UV", "BAR", "SOL"}
 };
 
 static const LocalizedStrings strings_tr = {
@@ -170,7 +247,7 @@ static const LocalizedStrings strings_tr = {
   "Bugün", "Simdi", "öö", "ös", "Öğle", "Geçersiz saat",
   "Parlaklik:", "Konum:", "°F Kullan:", "24 Saat:",
   "Kaydet", "İptal", "Kapat", "Konum", "Wi-Fi Sifirla",
-  "Sifirla", "Konumu Değiştir", "Aura Ayarlari",
+  "Sifirla", "Konumu Değiştir", "Nordet Ayarlari",
   "Şehir:", "Arama Sonuçları", "örn. Londra",
   "Wi-Fi Yapilandirmasi:\n\n"
   "Lütfen telefonunuzu veya\n"
@@ -192,7 +269,16 @@ static const LocalizedStrings strings_tr = {
   "gerekecek.",
   "Dil:",
   {"Paz", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt"},
-  "Gece kısık"
+  "Gece kısık",
+  "Gece basi:", "Gece sonu:", "Gece parlaklik:", "Saat dilimi:",
+  {"Oca", "Sub", "Mar", "Nis", "May", "Haz", "Tem", "Agu", "Eyl", "Eki", "Kas", "Ara"},
+  "24 SAAT", "7 GUN", "DURUM", "UYARILAR", "Uyari yok",
+  "Ruzgar", "hamle", "Nem", "UV", "Gunes",
+  "Istasyon", "Gozlem", "Durum", "Basinc", "Cig noktasi", "Normal", "Guncelleme",
+  "yukseliyor", "dusuyor", "sabit", "kadar", "Yer",
+  "Ana", "Varsayilan sayfa:", "Otomatik gecis:", "Yenile:", "Ruzgar mph:", "180° dondur:", "Hava kalitesi", "dusuk", "orta", "yuksek", "cok yuksek", "Kapali",
+  {"K", "D", "G", "B"},
+  {"HIS", "NEM", "UV", "BAR", "GUN"}
 };
 
 static const LocalizedStrings strings_sv = {
@@ -200,7 +286,7 @@ static const LocalizedStrings strings_sv = {
   "Idag", "Nu", "", "", "Middag", "Ogiltig timme",
   "Ljusstyrka:", "Plats:", "Använd °F:", "24h:",
   "Spara", "Avbryt", "Stäng", "Plats", "Aterställ Wi-Fi",
-  "Aterställ", "Andra plats", "Aura-inställningar",
+  "Aterställ", "Andra plats", "Nordet-inställningar",
   "Stad:", "Sökresultat", "t.ex. Stockholm",
   "Wi-Fi-konfiguration:\n\n"
   "Anslut din telefon\n"
@@ -226,7 +312,16 @@ static const LocalizedStrings strings_sv = {
   "autentiseringsuppgifter.",
   "Sprak:",
   {"Sön", "Man", "Tis", "Ons", "Tor", "Fre", "Lör"},
-  "Nattdämpning"
+  "Nattdämpning",
+  "Natt start:", "Natt slut:", "Natt ljus:", "Tidszon:",
+  {"jan", "feb", "mar", "apr", "maj", "jun", "jul", "aug", "sep", "okt", "nov", "dec"},
+  "24 TIMMAR", "7 DAGAR", "AKTUELLT", "VARNINGAR", "Inga varningar",
+  "Vind", "byar", "Fukt", "UV", "Sol",
+  "Station", "Observerad", "Väder", "Tryck", "Daggpunkt", "Normalt", "Uppdaterad",
+  "stigande", "fallande", "stabilt", "till", "Plats",
+  "Hem", "Standardsida:", "Autobyte:", "Uppdatera:", "Vind i mph:", "Rotera 180°:", "Luftkvalitet", "lag", "mattlig", "hog", "mycket hog", "Av",
+  {"N", "Ö", "S", "V"},
+  {"KANN", "FUKT", "UV", "BAR", "SOL"}
 };
 
 static const LocalizedStrings strings_it = {
@@ -255,7 +350,16 @@ static const LocalizedStrings strings_it = {
   "riconfigurare le credenziali Wi-Fi.",
   "Lingua:",
   {"Dom", "Lun", "Mar", "Mer", "Gio", "Ven", "Sab"},
-  "Schermo notte"
+  "Schermo notte",
+  "Inizio notte:", "Fine notte:", "Luminosità notte:", "Fuso orario:",
+  {"gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"},
+  "24 ORE", "7 GIORNI", "CONDIZIONI", "ALLERTE", "Nessuna allerta",
+  "Vento", "raffiche", "Umidità", "UV", "Sole",
+  "Stazione", "Osservato", "Condizione", "Pressione", "Rugiada", "Normali", "Aggiornato",
+  "in aumento", "in calo", "stabile", "fino a", "Sito",
+  "Home", "Pagina iniziale:", "Ciclo auto:", "Aggiorna:", "Vento in mph:", "Ruota 180°:", "Qualità aria", "basso", "moderato", "alto", "molto alto", "No",
+  {"N", "E", "S", "O"},
+  {"PERC", "UMI", "UV", "BAR", "SOLE"}
 };
 
 static const LocalizedStrings* get_strings(Language current_language) {
