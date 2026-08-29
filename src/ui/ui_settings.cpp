@@ -2,6 +2,7 @@
 // immédiatement, la sauvegarde NVS se fait à la fermeture.
 #include "ui_internal.h"
 #include "ui.h"
+#include <stdio.h>
 
 static lv_obj_t* win = nullptr;
 static lv_obj_t* unit_switch;
@@ -13,6 +14,12 @@ static lv_obj_t* night_start_dd;
 static lv_obj_t* night_end_dd;
 static lv_obj_t* btn_close;
 static lv_obj_t* lbl_site;
+static lv_obj_t* page_dd;
+static lv_obj_t* cycle_dd;
+static lv_obj_t* refresh_dd;
+static lv_obj_t* wind_switch;
+static lv_obj_t* rotate_switch;
+static lv_obj_t* aqhi_dd;
 
 static const char* HOUR_OPTIONS =
   "0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23";
@@ -115,6 +122,12 @@ static void on_change(lv_event_t* e) {
   if (tgt == night_mode_switch) cfg.use_night_mode = lv_obj_has_state(night_mode_switch, LV_STATE_CHECKED);
   if (tgt == night_start_dd)    cfg.night_start_hour = (uint8_t)lv_dropdown_get_selected(night_start_dd);
   if (tgt == night_end_dd)      cfg.night_end_hour = (uint8_t)lv_dropdown_get_selected(night_end_dd);
+  if (tgt == page_dd)        cfg.default_page = (uint8_t)lv_dropdown_get_selected(page_dd);
+  if (tgt == cycle_dd)     { cfg.auto_cycle_idx = (uint8_t)lv_dropdown_get_selected(cycle_dd); ui_apply_auto_cycle(); }
+  if (tgt == refresh_dd)     cfg.refresh_idx = (uint8_t)lv_dropdown_get_selected(refresh_dd);
+  if (tgt == wind_switch)    cfg.wind_mph = lv_obj_has_state(wind_switch, LV_STATE_CHECKED);
+  if (tgt == rotate_switch) { cfg.rotate_180 = lv_obj_has_state(rotate_switch, LV_STATE_CHECKED); app_apply_rotation(); }
+  if (tgt == aqhi_dd)        cfg.aqhi_station = (uint8_t)lv_dropdown_get_selected(aqhi_dd);
   if (tgt == tz_dropdown) {
     cfg.tz_index = (uint8_t)lv_dropdown_get_selected(tz_dropdown);
     app_apply_timezone();
@@ -188,6 +201,30 @@ void ui_settings_open() {
 
   r = row(cont, s->language_label);
   language_dropdown = make_dropdown(r, "English\nEspañol\nDeutsch\nFrançais\nTürkçe\nSvenska\nItaliano", cfg.language, 120);
+
+  // Pages et cadence
+  char pages[160];
+  snprintf(pages, sizeof pages, "%s\n%s\n%s\n%s\n%s", s->page_home, s->page_hourly, s->page_daily, s->page_details, s->page_alerts);
+  r = row(cont, s->set_default_page);
+  page_dd = make_dropdown(r, pages, cfg.default_page, 120);
+
+  char cycles[64];
+  snprintf(cycles, sizeof cycles, "%s\n10 s\n20 s\n30 s\n60 s", s->off);
+  r = row(cont, s->set_auto_cycle);
+  cycle_dd = make_dropdown(r, cycles, cfg.auto_cycle_idx, 80);
+
+  r = row(cont, s->set_refresh);
+  refresh_dd = make_dropdown(r, "5 min\n10 min\n15 min\n30 min", cfg.refresh_idx, 80);
+
+  r = row(cont, s->set_wind_mph);
+  wind_switch = make_switch(r, cfg.wind_mph);
+  lv_obj_t* l_rot = lv_label_create(r);
+  lv_label_set_text(l_rot, s->set_rotate);
+  lv_obj_set_style_text_font(l_rot, ui_font_12(), LV_PART_MAIN | LV_STATE_DEFAULT);
+  rotate_switch = make_switch(r, cfg.rotate_180);
+
+  r = row(cont, s->aqhi);
+  aqhi_dd = make_dropdown(r, AQHI_OPTIONS, cfg.aqhi_station, 100);
 
   r = row(cont, s->location);
   lbl_site = lv_label_create(r);

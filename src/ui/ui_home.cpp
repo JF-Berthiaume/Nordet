@@ -86,7 +86,7 @@ void ui_home_create(lv_obj_t* tile) {
   lv_img_set_src(img_today, ui_image(-1, false));
   lv_obj_set_pos(img_today, 6, 22);
 
-  lbl_temp  = right_label(tile, ui_font_42(), UI_COL_TEXT, 24, 46);
+  lbl_temp  = right_label(tile, ui_font_42(), UI_COL_ACCENT, 24, 46);
   lv_label_set_text(lbl_temp, s->temp_placeholder);
   lbl_cond  = right_label(tile, ui_font_12(), UI_COL_TEXT_SOFT, 72, 26);
   lbl_feels = right_label(tile, ui_font_12(), UI_COL_TEXT_SOFT, 100, 13);
@@ -159,8 +159,8 @@ void ui_home_refresh(const WeatherData& d) {
 
   // Tuiles d'indicateurs
   if (d.current.windKmh >= 0) {
-    if (d.current.gustKmh > d.current.windKmh) snprintf(a, sizeof a, "%s %d\n%s %d", d.current.windDir, d.current.windKmh, s->gusts, d.current.gustKmh);
-    else snprintf(a, sizeof a, "%s %d\nkm/h", d.current.windDir, d.current.windKmh);
+    if (d.current.gustKmh > d.current.windKmh) snprintf(a, sizeof a, "%s %d\n%s %d", d.current.windDir, ui_wind_value(d.current.windKmh), s->gusts, ui_wind_value(d.current.windKmh > d.current.gustKmh ? d.current.windKmh : d.current.gustKmh));
+    else snprintf(a, sizeof a, "%s %d\n%s", d.current.windDir, ui_wind_value(d.current.windKmh), ui_wind_unit());
   } else snprintf(a, sizeof a, "--");
   lv_label_set_text(tile_value[0], a);
   if (d.current.humidity >= 0) snprintf(a, sizeof a, "%d %%", d.current.humidity); else snprintf(a, sizeof a, "--");

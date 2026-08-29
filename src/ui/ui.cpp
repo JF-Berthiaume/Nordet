@@ -70,6 +70,7 @@ static lv_obj_t* status_dot = nullptr;
 static lv_obj_t* dots[UI_PAGE_COUNT];
 static lv_obj_t* keyboard = nullptr;
 static lv_timer_t* clock_timer = nullptr;
+static lv_timer_t* cycle_timer = nullptr;
 static int current_page = 0;
 
 // ---------------------------------------------------------------- fabrique
@@ -86,8 +87,10 @@ lv_obj_t* ui_box(lv_obj_t* parent, int w, int h) {
   lv_obj_set_size(b, w, h);
   lv_obj_set_style_bg_color(b, lv_color_hex(UI_COL_BOX), LV_PART_MAIN | LV_STATE_DEFAULT);
   lv_obj_set_style_bg_opa(b, LV_OPA_COVER, LV_PART_MAIN | LV_STATE_DEFAULT);
-  lv_obj_set_style_radius(b, 4, LV_PART_MAIN | LV_STATE_DEFAULT);
-  lv_obj_set_style_border_width(b, 0, LV_PART_MAIN | LV_STATE_DEFAULT);
+  lv_obj_set_style_radius(b, 2, LV_PART_MAIN | LV_STATE_DEFAULT);
+  lv_obj_set_style_border_width(b, 1, LV_PART_MAIN | LV_STATE_DEFAULT);
+  lv_obj_set_style_border_color(b, lv_color_hex(UI_COL_BORDER), LV_PART_MAIN | LV_STATE_DEFAULT);
+  lv_obj_set_style_border_opa(b, LV_OPA_COVER, LV_PART_MAIN | LV_STATE_DEFAULT);
   lv_obj_set_style_pad_all(b, 6, LV_PART_MAIN);
   lv_obj_set_style_pad_gap(b, 0, LV_PART_MAIN);
   lv_obj_clear_flag(b, LV_OBJ_FLAG_SCROLLABLE);
@@ -160,6 +163,21 @@ const char* ui_tendency_text(PressureTendency t) {
   }
 }
 
+int ui_wind_value(int kmh) { return cfg.wind_mph ? (int)(kmh * 0.621371f + 0.5f) : kmh; }
+const char* ui_wind_unit() { return cfg.wind_mph ? "mph" : "km/h"; }
+void ui_wind_text(char* out, size_t n, int kmh) {
+  if (kmh < 0) { snprintf(out, n, "--"); return; }
+  snprintf(out, n, "%d %s", ui_wind_value(kmh), ui_wind_unit());
+}
+
+void ui_aqhi_text(char* out, size_t n, const WeatherAqhi& a) {
+  if (!a.valid || wd_isna(a.value)) { snprintf(out, n, "--"); return; }
+  const LocalizedStrings* s = get_strings(cfg.language);
+  int v = (int)(a.value + 0.5f);
+  const char* risk = v <= 3 ? s->risk_low : (v <= 6 ? s->risk_moderate : (v <= 10 ? s->risk_high : s->risk_very_high));
+  snprintf(out, n, "%d %s", v, risk);
+}
+
 uint32_t ui_alert_colour(AlertColour c) {
   switch (c) {
     case ALERT_RED:    return UI_COL_ALERT_RED;
@@ -202,7 +220,7 @@ static void top_bar_tick(lv_timer_t*) {
   uint32_t colour = UI_COL_ALERT_RED;
   if (wx.meta.ok) {
     uint32_t age = millis() - wx.meta.fetchedAtMs;
-    colour = age < 20UL * 60000UL ? 0x5ee08a : (age < 60UL * 60000UL ? UI_COL_ALERT_ORANGE : UI_COL_ALERT_RED);
+    colour = age < 20UL * 60000UL ? UI_COL_OK : (age < 60UL * 60000UL ? UI_COL_ALERT_ORANGE : UI_COL_ALERT_RED);
   }
   lv_obj_set_style_bg_color(status_dot, lv_color_hex(colour), LV_PART_MAIN | LV_STATE_DEFAULT);
 }
@@ -237,7 +255,7 @@ static void create_top_bar(lv_obj_t* scr) {
   lv_obj_clear_flag(top_bar, LV_OBJ_FLAG_SCROLLABLE);
   lv_obj_add_event_cb(top_bar, top_bar_click, LV_EVENT_CLICKED, NULL);
 
-  lbl_clock = ui_label(top_bar, ui_font_14(), UI_COL_TEXT_DIM, "");
+  lbl_clock = ui_label(top_bar, ui_font_14(), UI_COL_ACCENT, "");
   lv_obj_align(lbl_clock, LV_ALIGN_LEFT_MID, 8, 0);
 
   lbl_date = ui_label(top_bar, ui_font_12(), UI_COL_TEXT_DIM, "");
@@ -249,7 +267,7 @@ static void create_top_bar(lv_obj_t* scr) {
   status_dot = lv_obj_create(top_bar);
   lv_obj_remove_style_all(status_dot);
   lv_obj_set_size(status_dot, 8, 8);
-  lv_obj_set_style_radius(status_dot, LV_RADIUS_CIRCLE, 0);
+  lv_obj_set_style_radius(status_dot, 1, 0);      // témoin carré, style tableau de bord
   lv_obj_set_style_bg_opa(status_dot, LV_OPA_COVER, 0);
   lv_obj_set_style_bg_color(status_dot, lv_color_hex(UI_COL_ALERT_RED), 0);
   lv_obj_align(status_dot, LV_ALIGN_RIGHT_MID, -8, 0);
@@ -274,6 +292,23 @@ void ui_go_to_page(int index) {
   update_dots();
 }
 
+// Défilement automatique des pages (réglage), sauté pour la page Alertes sans alerte.
+static void cycle_tick(lv_timer_t*) {
+  int next = (current_page + 1) % UI_PAGE_COUNT;
+  if (next == UI_PAGE_ALERTS && wx.alertCount == 0) next = (next + 1) % UI_PAGE_COUNT;
+  ui_go_to_page(next);
+}
+
+void ui_apply_auto_cycle() {
+  if (cycle_timer) { lv_timer_del(cycle_timer); cycle_timer = nullptr; }
+  uint16_t secs = AUTO_CYCLE_SECONDS[cfg.auto_cycle_idx];
+  if (secs > 0) cycle_timer = lv_timer_create(cycle_tick, secs * 1000UL, NULL);
+}
+
+void ui_activity() {
+  if (cycle_timer) lv_timer_reset(cycle_timer);
+}
+
 static void create_dots(lv_obj_t* scr) {
   const int pitch = 12;
   int x0 = UI_W / 2 - (UI_PAGE_COUNT * pitch) / 2 + 3;
@@ -282,8 +317,8 @@ static void create_dots(lv_obj_t* scr) {
     lv_obj_remove_style_all(dots[i]);
     lv_obj_set_size(dots[i], 6, 6);
     lv_obj_set_pos(dots[i], x0 + i * pitch, UI_DOTS_Y + 3);
-    lv_obj_set_style_radius(dots[i], LV_RADIUS_CIRCLE, 0);
-    lv_obj_set_style_bg_color(dots[i], lv_color_hex(UI_COL_TEXT), 0);
+    lv_obj_set_style_radius(dots[i], 1, 0);
+    lv_obj_set_style_bg_color(dots[i], lv_color_hex(UI_COL_TEXT_SOFT), 0);
     lv_obj_clear_flag(dots[i], LV_OBJ_FLAG_CLICKABLE);
   }
   update_dots();
@@ -309,6 +344,7 @@ void ui_create() {
   screen_background(scr);
   keyboard = nullptr;
   if (clock_timer) { lv_timer_del(clock_timer); clock_timer = nullptr; }
+  if (cycle_timer) { lv_timer_del(cycle_timer); cycle_timer = nullptr; }
 
   tileview = lv_tileview_create(scr);
   lv_obj_set_size(tileview, UI_W, UI_H);
@@ -333,6 +369,12 @@ void ui_create() {
   update_dots();
   clock_timer = lv_timer_create(top_bar_tick, 1000, NULL);
   top_bar_tick(nullptr);
+  if (cfg.default_page < UI_PAGE_COUNT && cfg.default_page != 0) {
+    lv_tileview_set_tile_by_index(tileview, cfg.default_page, 0, LV_ANIM_OFF);
+    current_page = cfg.default_page;
+    update_dots();
+  }
+  ui_apply_auto_cycle();
 
   if (wx.meta.ok) ui_refresh(wx);
 }

@@ -65,6 +65,13 @@ struct WeatherAlert {
   time_t expiryUtc;
 };
 
+struct WeatherAqhi {
+  bool   valid;
+  float  value;               // 1–10+
+  time_t forecastUtc;         // heure visée par la prévision retenue
+  char   station[24];
+};
+
 struct WeatherMeta {
   char siteId[16];
   char siteName[48];
@@ -83,6 +90,7 @@ struct WeatherData {
   WeatherHour    hourly[WD_HOURLY_MAX]; int hourlyCount;
   WeatherSun     sun;
   WeatherAlert   alerts[WD_ALERT_MAX]; int alertCount;
+  WeatherAqhi    aqhi;
 };
 
 // Met toutes les valeurs à « absent ».
@@ -92,6 +100,7 @@ static inline void weather_data_clear(WeatherData& d) {
   d.current.iconCode = d.current.humidity = d.current.windKmh = d.current.gustKmh = d.current.bearing = -1;
   d.today.high = d.today.low = d.today.normalHigh = d.today.normalLow = WD_NA;
   d.today.uvIndex = d.today.pop = -1;
+  d.aqhi.value = WD_NA;
   for (int i = 0; i < WD_DAILY_MAX; i++) {
     d.daily[i].high = d.daily[i].low = WD_NA;
     d.daily[i].iconCode = d.daily[i].pop = d.daily[i].windMaxKmh = -1;

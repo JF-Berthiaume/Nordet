@@ -9,3 +9,5 @@ void ui_refresh(const WeatherData& d);
 void ui_show_wifi_splash();
 // Ouvre le dialogue de choix de ville (au premier démarrage sans site).
 void ui_location_open();
+// À appeler à chaque toucher (relance le délai du défilement automatique).
+void ui_activity();

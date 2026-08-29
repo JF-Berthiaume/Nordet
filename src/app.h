@@ -16,3 +16,4 @@ void app_night_check();                                       // réévalue le m
 bool app_night_active();
 void app_reset_wifi();                                        // efface les identifiants et redémarre
 void app_rebuild_ui();                                        // langue changée : tout reconstruire
+void app_apply_rotation();                                    // cfg.rotate_180 → écran (le tactile suit)

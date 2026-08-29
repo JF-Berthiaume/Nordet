@@ -17,14 +17,17 @@
 #define UI_PAGE_COUNT 5
 enum UiPage { UI_PAGE_HOME = 0, UI_PAGE_HOURLY, UI_PAGE_DAILY, UI_PAGE_DETAILS, UI_PAGE_ALERTS };
 
-// ---- couleurs ----
-#define UI_COL_BG_TOP     0x4c8cb9
-#define UI_COL_BG_BOTTOM  0xa6cdec
-#define UI_COL_BOX        0x5e9bc8
-#define UI_COL_BOX_DARK   0x4b83b0
-#define UI_COL_TEXT       0xFFFFFF
-#define UI_COL_TEXT_SOFT  0xe4ffff
-#define UI_COL_TEXT_DIM   0xb9ecff
+// ---- couleurs : style « militaire » (olive foncé, kaki, ambre) ----
+#define UI_COL_BG_TOP     0x1c2419      // fond, haut
+#define UI_COL_BG_BOTTOM  0x0e120c      // fond, bas
+#define UI_COL_BOX        0x2c3826      // panneau
+#define UI_COL_BOX_DARK   0x1f2a1b      // panneau, lignes de nuit
+#define UI_COL_BORDER     0x66744a      // bordure fine des panneaux
+#define UI_COL_TEXT       0xdfe3cc      // texte principal (kaki clair)
+#define UI_COL_TEXT_SOFT  0xb8c199      // texte secondaire
+#define UI_COL_TEXT_DIM   0x8b9670      // étiquettes, légendes
+#define UI_COL_ACCENT     0xe9b32a      // ambre : température, heure, valeurs clés
+#define UI_COL_OK         0x7fbf3f      // témoin vert
 #define UI_COL_ALERT_YELLOW 0xf2c744
 #define UI_COL_ALERT_ORANGE 0xf08a24
 #define UI_COL_ALERT_RED    0xd8323c
@@ -49,6 +52,10 @@ void ui_hour_text(char* out, size_t n, time_t utc);                       // heu
 void ui_clock_text(char* out, size_t n, time_t utc);                      // "6:12" ou "06:12" (heure:minute locale)
 const char* ui_weekday(int day_offset);                                   // "Aujourd'hui"/"Today" (offset 0, sauf FR) ou "Lun"
 const char* ui_tendency_text(PressureTendency t);
+void ui_wind_text(char* out, size_t n, int kmh);                          // "10 km/h" ou "6 mph" selon cfg.wind_mph ; "--" si < 0
+int  ui_wind_value(int kmh);                                              // valeur convertie (km/h ou mph)
+const char* ui_wind_unit();                                               // "km/h" / "mph"
+void ui_aqhi_text(char* out, size_t n, const WeatherAqhi& a);            // "3 faible" ; "--" si invalide
 uint32_t ui_alert_colour(AlertColour c);
 
 // ---- données dérivées ----
@@ -68,3 +75,5 @@ void ui_settings_open();
 void ui_location_open();
 lv_obj_t* ui_keyboard();                 // clavier partagé (créé au besoin, caché)
 void ui_go_to_page(int index);
+void ui_activity();                      // à appeler à chaque toucher : relance le délai du défilement automatique
+void ui_apply_auto_cycle();              // relit cfg.auto_cycle_idx

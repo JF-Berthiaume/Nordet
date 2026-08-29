@@ -56,6 +56,62 @@ bool ec_fetch(const char* site_id, Language lang, WeatherData& out) {
   return true;
 }
 
+bool ec_fetch_aqhi(const char* location_id, time_t now_utc, WeatherAqhi& out) {
+  out.valid = false;
+  out.value = WD_NA;
+  out.forecastUtc = 0;
+  out.station[0] = '\0';
+  char url[256];
+  snprintf(url, sizeof url,
+           "https://api.weather.gc.ca/collections/aqhi-forecasts-realtime/items?f=json&location_id=%s&sortby=-forecast_datetime&limit=40&skipGeometry=true",
+           location_id);
+  WiFiClientSecure client;
+  HTTPClient http;
+  int code = ec_get(client, http, url);
+  if (code != HTTP_CODE_OK) {
+    Serial.printf("AQHI %s : HTTP %d\n", location_id, code);
+    http.end();
+    return false;
+  }
+  JsonDocument filter;
+  JsonObject f0 = filter["features"][0]["properties"].to<JsonObject>();
+  f0["forecast_datetime"] = true;
+  f0["aqhi"] = true;
+  f0["location_name_fr"] = true;
+  JsonDocument doc;
+  DeserializationError err = deserializeJson(doc, http.getStream(),
+                                             DeserializationOption::Filter(filter),
+                                             DeserializationOption::NestingLimit(20));
+  http.end();
+  if (err) {
+    Serial.printf("AQHI %s : JSON %s\n", location_id, err.c_str());
+    return false;
+  }
+  // Liste décroissante : la dernière entrée dont l'heure ≥ maintenant − 1 h est l'heure courante.
+  time_t best_t = 0;
+  float best_v = WD_NA;
+  const char* station = "";
+  for (JsonObjectConst f : doc["features"].as<JsonArrayConst>()) {
+    JsonObjectConst p = f["properties"];
+    time_t t = parse_iso8601_utc(p["forecast_datetime"] | "");
+    if (t == 0) continue;
+    if (t + 3600 < now_utc) break;
+    best_t = t;
+    best_v = p["aqhi"].as<float>();
+    station = p["location_name_fr"] | "";
+  }
+  if (best_t == 0 || wd_isna(best_v)) {
+    Serial.printf("AQHI %s : aucune prévision pour l'heure courante\n", location_id);
+    return true;
+  }
+  out.valid = true;
+  out.value = best_v;
+  out.forecastUtc = best_t;
+  snprintf(out.station, sizeof out.station, "%s", station);
+  Serial.printf("AQHI %s : %.0f (%s)\n", location_id, (double)best_v, station);
+  return true;
+}
+
 int ec_search(const char* query, Language lang, EcSite* results, int max) {
   if (max > EC_SEARCH_MAX) max = EC_SEARCH_MAX;
   char enc[96];

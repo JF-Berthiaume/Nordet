@@ -62,6 +62,18 @@ struct LocalizedStrings {
   const char* steady;
   const char* until;
   const char* site;
+  const char* page_home;       // nom de la page d'accueil (réglage page par défaut)
+  const char* set_default_page;
+  const char* set_auto_cycle;
+  const char* set_refresh;
+  const char* set_wind_mph;
+  const char* set_rotate;
+  const char* aqhi;            // cote air santé
+  const char* risk_low;
+  const char* risk_moderate;
+  const char* risk_high;
+  const char* risk_very_high;
+  const char* off;
 };
 
 #define DEFAULT_CAPTIVE_SSID "Aura"
@@ -98,7 +110,8 @@ static const LocalizedStrings strings_en = {
   "24 HOURS", "7 DAYS", "CONDITIONS", "ALERTS", "No alerts",
   "Wind", "gusts", "Humidity", "UV", "Sun",
   "Station", "Observed", "Condition", "Pressure", "Dew point", "Normals", "Updated",
-  "rising", "falling", "steady", "until", "Site"
+  "rising", "falling", "steady", "until", "Site",
+  "Home", "Default page:", "Auto cycle:", "Refresh:", "Wind in mph:", "Rotate 180°:", "AQHI", "low", "moderate", "high", "very high", "Off"
 };
 
 static const LocalizedStrings strings_es = {
@@ -135,7 +148,8 @@ static const LocalizedStrings strings_es = {
   "24 HORAS", "7 DÍAS", "CONDICIONES", "ALERTAS", "Sin alertas",
   "Viento", "rachas", "Humedad", "UV", "Sol",
   "Estación", "Observado", "Condición", "Presión", "Rocío", "Normales", "Actualizado",
-  "subiendo", "bajando", "estable", "hasta", "Sitio"
+  "subiendo", "bajando", "estable", "hasta", "Sitio",
+  "Inicio", "Página inicial:", "Ciclo auto:", "Actualizar:", "Viento en mph:", "Girar 180°:", "Calidad aire", "bajo", "moderado", "alto", "muy alto", "No"
 };
 
 static const LocalizedStrings strings_de = {
@@ -174,7 +188,8 @@ static const LocalizedStrings strings_de = {
   "24 STUNDEN", "7 TAGE", "AKTUELL", "WARNUNGEN", "Keine Warnungen",
   "Wind", "Böen", "Feuchte", "UV", "Sonne",
   "Station", "Beobachtet", "Zustand", "Luftdruck", "Taupunkt", "Normal", "Aktualisiert",
-  "steigend", "fallend", "stabil", "bis", "Ort"
+  "steigend", "fallend", "stabil", "bis", "Ort",
+  "Start", "Startseite:", "Auto-Wechsel:", "Aktualisieren:", "Wind in mph:", "180° drehen:", "Luftqualität", "niedrig", "mäßig", "hoch", "sehr hoch", "Aus"
 };
 
 static const LocalizedStrings strings_fr = {
@@ -213,7 +228,8 @@ static const LocalizedStrings strings_fr = {
   "24 HEURES", "7 JOURS", "CONDITIONS", "ALERTES", "Aucune alerte",
   "Vent", "raf.", "Humidité", "UV", "Soleil",
   "Station", "Observé", "Condition", "Pression", "Point de rosée", "Normales", "Mise à jour",
-  "hausse", "baisse", "stable", "jusqu'à", "Site"
+  "hausse", "baisse", "stable", "jusqu'à", "Site",
+  "Accueil", "Page par défaut:", "Défilement auto:", "Rafraîchir:", "Vent en mph:", "Rotation 180°:", "Cote air santé", "faible", "modéré", "élevé", "très élevé", "Non"
 };
 
 static const LocalizedStrings strings_tr = {
@@ -249,7 +265,8 @@ static const LocalizedStrings strings_tr = {
   "24 SAAT", "7 GUN", "DURUM", "UYARILAR", "Uyari yok",
   "Ruzgar", "hamle", "Nem", "UV", "Gunes",
   "Istasyon", "Gozlem", "Durum", "Basinc", "Cig noktasi", "Normal", "Guncelleme",
-  "yukseliyor", "dusuyor", "sabit", "kadar", "Yer"
+  "yukseliyor", "dusuyor", "sabit", "kadar", "Yer",
+  "Ana", "Varsayilan sayfa:", "Otomatik gecis:", "Yenile:", "Ruzgar mph:", "180° dondur:", "Hava kalitesi", "dusuk", "orta", "yuksek", "cok yuksek", "Kapali"
 };
 
 static const LocalizedStrings strings_sv = {
@@ -289,7 +306,8 @@ static const LocalizedStrings strings_sv = {
   "24 TIMMAR", "7 DAGAR", "AKTUELLT", "VARNINGAR", "Inga varningar",
   "Vind", "byar", "Fukt", "UV", "Sol",
   "Station", "Observerad", "Väder", "Tryck", "Daggpunkt", "Normalt", "Uppdaterad",
-  "stigande", "fallande", "stabilt", "till", "Plats"
+  "stigande", "fallande", "stabilt", "till", "Plats",
+  "Hem", "Standardsida:", "Autobyte:", "Uppdatera:", "Vind i mph:", "Rotera 180°:", "Luftkvalitet", "lag", "mattlig", "hog", "mycket hog", "Av"
 };
 
 static const LocalizedStrings strings_it = {
@@ -324,7 +342,8 @@ static const LocalizedStrings strings_it = {
   "24 ORE", "7 GIORNI", "CONDIZIONI", "ALLERTE", "Nessuna allerta",
   "Vento", "raffiche", "Umidità", "UV", "Sole",
   "Stazione", "Osservato", "Condizione", "Pressione", "Rugiada", "Normali", "Aggiornato",
-  "in aumento", "in calo", "stabile", "fino a", "Sito"
+  "in aumento", "in calo", "stabile", "fino a", "Sito",
+  "Home", "Pagina iniziale:", "Ciclo auto:", "Aggiorna:", "Vento in mph:", "Ruota 180°:", "Qualità aria", "basso", "moderato", "alto", "molto alto", "No"
 };
 
 static const LocalizedStrings* get_strings(Language current_language) {

@@ -22,7 +22,6 @@
 #define SCREEN_WIDTH 240
 #define SCREEN_HEIGHT 320
 #define DRAW_BUF_SIZE (SCREEN_WIDTH * SCREEN_HEIGHT / 10 * (LV_COLOR_DEPTH / 8))
-#define UPDATE_INTERVAL 600000UL
 #define NIGHT_WAKE_MS 15000
 
 AppConfig cfg;
@@ -31,6 +30,7 @@ WeatherData wx;
 static SPIClass touchscreenSPI = SPIClass(VSPI);
 static XPT2046_Touchscreen touchscreen(XPT2046_CS, XPT2046_IRQ);
 static uint32_t draw_buf[DRAW_BUF_SIZE / 4];
+static lv_display_t* display = nullptr;
 
 static bool night_mode_active = false;
 static bool temp_screen_wakeup_active = false;
@@ -69,6 +69,7 @@ static void night_tick(lv_timer_t*) { app_night_check(); }
 static void touchscreen_read(lv_indev_t*, lv_indev_data_t* data) {
   if (touchscreen.tirqTouched() && touchscreen.touched()) {
     TS_Point p = touchscreen.getPoint();
+    ui_activity();
     int x = map(p.x, 200, 3700, 1, SCREEN_WIDTH);
     int y = map(p.y, 240, 3800, 1, SCREEN_HEIGHT);
     if (night_mode_active) {
@@ -99,6 +100,11 @@ void app_apply_timezone() {
 
 void app_backlight(uint32_t value) { analogWrite(LCD_BACKLIGHT_PIN, value); }
 
+void app_apply_rotation() {
+  // LVGL 9 fait tourner le rendu ET les coordonnées du pointeur (lv_indev.c).
+  if (display) lv_display_set_rotation(display, cfg.rotate_180 ? LV_DISPLAY_ROTATION_180 : LV_DISPLAY_ROTATION_0);
+}
+
 int app_search_sites(const char* q, EcSite* out, int max) { return ec_search(q, cfg.language, out, max); }
 
 void app_reset_wifi() {
@@ -121,6 +127,8 @@ void app_refresh_weather() {
   }
   if (cfg.site_id[0] == '\0') { Serial.println("Aucun site ECCC configuré"); return; }
   if (ec_fetch(cfg.site_id, cfg.language, wx)) {
+    if (cfg.aqhi_station > 0 && cfg.aqhi_station < AQHI_STATION_COUNT)
+      ec_fetch_aqhi(AQHI_STATIONS[cfg.aqhi_station].id, time(nullptr), wx.aqhi);
     Serial.printf("ECCC OK : %s, %.1f °C, %s, %d jours, %d heures, %d alerte(s)\n",
                   wx.meta.siteName, (double)wx.current.temp, wx.current.condition,
                   wx.dailyCount, wx.hourlyCount, wx.alertCount);
@@ -175,7 +183,7 @@ void setup() {
   touchscreen.begin(touchscreenSPI);
   touchscreen.setRotation(0);
 
-  lv_tft_espi_create(SCREEN_WIDTH, SCREEN_HEIGHT, draw_buf, sizeof(draw_buf));
+  display = lv_tft_espi_create(SCREEN_WIDTH, SCREEN_HEIGHT, draw_buf, sizeof(draw_buf));
   lv_indev_t* indev = lv_indev_create();
   lv_indev_set_type(indev, LV_INDEV_TYPE_POINTER);
   lv_indev_set_read_cb(indev, touchscreen_read);
@@ -183,6 +191,7 @@ void setup() {
   config_load(cfg);
   weather_data_clear(wx);
   analogWrite(LCD_BACKLIGHT_PIN, cfg.brightness);
+  app_apply_rotation();
   Serial.printf("Config : site=%s (%s) lang=%d nuit=%d %02d-%02d lum=%u/%u tz=%d\n",
                 cfg.site_id, cfg.site_name, (int)cfg.language, (int)cfg.use_night_mode,
                 cfg.night_start_hour, cfg.night_end_hour, cfg.night_brightness, cfg.brightness, cfg.tz_index);
@@ -204,7 +213,7 @@ void setup() {
 void loop() {
   lv_timer_handler();
   static uint32_t last = millis();
-  if (millis() - last >= UPDATE_INTERVAL) { app_refresh_weather(); last = millis(); }
+  if (millis() - last >= (uint32_t)REFRESH_MINUTES[cfg.refresh_idx] * 60000UL) { app_refresh_weather(); last = millis(); }
   lv_tick_inc(5);
   delay(5);
 }
