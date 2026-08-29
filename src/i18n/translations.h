@@ -35,6 +35,10 @@ struct LocalizedStrings {
   const char* language_label;
   const char* weekdays[7];
   const char* use_night_mode;
+  const char* night_start;
+  const char* night_end;
+  const char* night_brightness;
+  const char* timezone;
 };
 
 #define DEFAULT_CAPTIVE_SSID "Aura"
@@ -65,7 +69,8 @@ static const LocalizedStrings strings_en = {
   "reconfigure Wi-Fi credentials.",
   "Language:",
   {"Sun", "Mon", "Tues", "Wed", "Thurs", "Fri", "Sat"},
-  "Dim screen at night"
+  "Dim screen at night",
+  "Night start:", "Night end:", "Night brightness:", "Time zone:"
 };
 
 static const LocalizedStrings strings_es = {
@@ -96,7 +101,8 @@ static const LocalizedStrings strings_es = {
   "credenciales Wi-Fi.",
   "Idioma:",
   {"Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"},
-  "Pantalla noche"
+  "Pantalla noche",
+  "Inicio noche:", "Fin noche:", "Brillo noche:", "Zona horaria:"
 };
 
 static const LocalizedStrings strings_de = {
@@ -129,7 +135,8 @@ static const LocalizedStrings strings_de = {
   "neu zu konfigurieren.",
   "Sprache:",
   {"So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"},
-  "Nacht-Dimmen"
+  "Nacht-Dimmen",
+  "Nacht ab:", "Nacht bis:", "Nacht Helligkeit:", "Zeitzone:"
 };
 
 static const LocalizedStrings strings_fr = {
@@ -162,7 +169,8 @@ static const LocalizedStrings strings_fr = {
   "les identifiants Wi-Fi.",
   "Langue:",
   {"Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"},
-  "Nuit écran"
+  "Nuit écran",
+  "Nuit dès:", "Nuit jusqu'à:", "Luminosité nuit:", "Fuseau horaire:"
 };
 
 static const LocalizedStrings strings_tr = {
@@ -192,7 +200,8 @@ static const LocalizedStrings strings_tr = {
   "gerekecek.",
   "Dil:",
   {"Paz", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt"},
-  "Gece kısık"
+  "Gece kısık",
+  "Gece basi:", "Gece sonu:", "Gece parlaklik:", "Saat dilimi:"
 };
 
 static const LocalizedStrings strings_sv = {
@@ -226,7 +235,8 @@ static const LocalizedStrings strings_sv = {
   "autentiseringsuppgifter.",
   "Sprak:",
   {"Sön", "Man", "Tis", "Ons", "Tor", "Fre", "Lör"},
-  "Nattdämpning"
+  "Nattdämpning",
+  "Natt start:", "Natt slut:", "Natt ljus:", "Tidszon:"
 };
 
 static const LocalizedStrings strings_it = {
@@ -255,7 +265,8 @@ static const LocalizedStrings strings_it = {
   "riconfigurare le credenziali Wi-Fi.",
   "Lingua:",
   {"Dom", "Lun", "Mar", "Mer", "Gio", "Ven", "Sab"},
-  "Schermo notte"
+  "Schermo notte",
+  "Inizio notte:", "Fine notte:", "Luminosità notte:", "Fuso orario:"
 };
 
 static const LocalizedStrings* get_strings(Language current_language) {
