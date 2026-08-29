@@ -2,3 +2,6 @@
 .idea
 .DS_Store.pio/
 .vscode/
+
+.pio/
+.vscode/
