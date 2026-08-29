@@ -8,7 +8,8 @@
 #include <XPT2046_Touchscreen.h>
 #include <Preferences.h>
 #include "esp_system.h"
-#include "translations.h"
+#include "i18n/translations.h"
+#include "format.h"
 
 #define XPT2046_IRQ 36   // T_IRQ
 #define XPT2046_MOSI 32  // T_DIN
@@ -181,51 +182,20 @@ void deactivate_night_mode();
 void check_for_night_mode();
 void handle_temp_screen_wakeup_timeout(lv_timer_t *timer);
 
+// Prototypes requis en .cpp (l'IDE Arduino les générait pour le .ino)
+void do_geocode_query(const char *q);
+void apModeCallback(WiFiManager *mgr);
+void wifi_splash_screen();
+void daily_cb(lv_event_t *e);
+void hourly_cb(lv_event_t *e);
+void create_location_dialog();
+static void reset_confirm_yes_cb(lv_event_t *e);
+static void reset_confirm_no_cb(lv_event_t *e);
+void populate_results_dropdown();
 
-int day_of_week(int y, int m, int d) {
-  static const int t[] = { 0, 3, 2, 5, 0, 3, 5, 1, 4, 6, 2, 4 };
-  if (m < 3) y -= 1;
-  return (y + y / 4 - y / 100 + y / 400 + t[m - 1] + d) % 7;
-}
 
-String hour_of_day(int hour) {
-  const LocalizedStrings* strings = get_strings(current_language);
-  if(hour < 0 || hour > 23) return String(strings->invalid_hour);
 
-  if (use_24_hour) {
-    if (hour < 10)
-      return String("0") + String(hour);
-    else
-      return String(hour);
-  } else {
-    if(hour == 0)   return String("12") + strings->am;
-    if(hour == 12)  return String(strings->noon);
 
-    bool isMorning = (hour < 12);
-    String suffix = isMorning ? strings->am : strings->pm;
-
-    int displayHour = hour % 12;
-
-    return String(displayHour) + suffix;
-  }
-}
-
-String urlencode(const String &str) {
-  String encoded = "";
-  char buf[5];
-  for (size_t i = 0; i < str.length(); i++) {
-    char c = str.charAt(i);
-    // Unreserved characters according to RFC 3986
-    if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '-' || c == '_' || c == '.' || c == '~') {
-      encoded += c;
-    } else {
-      // Percent-encode others
-      sprintf(buf, "%%%02X", (unsigned char)c);
-      encoded += buf;
-    }
-  }
-  return encoded;
-}
 
 static void update_clock(lv_timer_t *timer) {
   struct tm timeinfo;
@@ -985,7 +955,9 @@ void handle_temp_screen_wakeup_timeout(lv_timer_t *timer) {
 
 void do_geocode_query(const char *q) {
   geoDoc.clear();
-  String url = String("https://geocoding-api.open-meteo.com/v1/search?name=") + urlencode(q) + "&count=15";
+  char enc[128];
+  url_encode(q, enc, sizeof enc);
+  String url = String("https://geocoding-api.open-meteo.com/v1/search?name=") + enc + "&count=15";
 
   HTTPClient http;
   http.begin(url);
@@ -1094,7 +1066,8 @@ void fetch_and_update_weather() {
         const char *date = hours[i];  // "YYYY-MM-DD"
         int hour = atoi(date + 11);
         int minute = atoi(date + 14);
-        String hour_name = hour_of_day(hour);
+        char hour_name[16];
+        format_hour(hour, use_24_hour, strings, hour_name, sizeof hour_name);
 
         float precipitation_probability = precipitation_probabilities[i].as<float>();
         float temp = hourly_temps[i].as<float>();
@@ -1105,7 +1078,7 @@ void fetch_and_update_weather() {
         if (i == 0 && current_language != LANG_FR) {
           lv_label_set_text(lbl_hourly[i], strings->now);
         } else {
-          lv_label_set_text(lbl_hourly[i], hour_name.c_str());
+          lv_label_set_text(lbl_hourly[i], hour_name);
         }
         lv_label_set_text_fmt(lbl_precipitation_probability[i], "%.0f%%", precipitation_probability);
         lv_label_set_text_fmt(lbl_hourly_temp[i], "%.0f°%c", temp, unit);
